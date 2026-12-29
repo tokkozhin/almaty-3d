@@ -1,0 +1,23 @@
+# тяжёлые исходники и окружение: в рабочих копиях git их подключает `district.py setup`
+data
+dataset
+archive
+previews
+node_modules
+.venv
+__pycache__
+# результат сборки
+dist
+almaty.html
+.claude/worktrees
+.claude/settings.local.json
+.DS_Store
+.env*
+*.log
+.idea/
+.vscode/
+*.mp4
+*.mov
+*.pbf
+.pytest_cache/
+.playwright/

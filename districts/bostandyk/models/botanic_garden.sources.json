@@ -1,0 +1,135 @@
+{
+ "template": "botanic_garden, botanic_park: каждый объект свой",
+ "houses": {
+  "w1185775723": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.913437,43.226421&panorama%5Bdirection%5D=180,0&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-30",
+   "seen": "длинный стеклянный дом под белым козырьком, круглые колонны, открытый навес с ламелями, стелы с деревом",
+   "night": "вечерние фото северного партера (год неизвестен): светильники в граните, низкие тёплые столбики, стекло изнутри, подсветка елей; яркость и точные места — оценка",
+   "orientation": "главный фасад на север",
+   "note": "высота 4,7 м по фото; в базе 9,5 — неверно; место второй стелы — оценка"
+  },
+  "w1120947842": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "белая плита на колоннах, белый кирпичный цилиндр, рыжий кирпичный коридор, жёлтая табличка",
+   "night": "оценка",
+   "orientation": "",
+   "note": "план со снимка Esri 2025-10-23; дом w1564636842 рядом на фото не подтверждён и оставлен общим"
+  },
+  "w1168452517": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": 2026,
+   "date": "2026-12-30",
+   "seen": "белая решётка на пучках тонких колонн, стеклянный корпус, цветные панели, мачта с флюгером",
+   "night": "оценка",
+   "orientation": "",
+   "note": "план решётки со снимка Esri 2025-10-23; высота 8 м — оценка; год фото 2026 указан не у всех"
+  },
+  "w398852043": {
+   "status": "confirmed",
+   "source": "https://www.zakon.kz/sobytiia/6538560-v-almaty-posle-dolgogo-prostoya-vozobnovili-rekonstruktsiyu-oranzherei-botsada.html",
+   "year": 2026,
+   "date": "2026-12-30",
+   "seen": "ноябрь 2026: восьмигранная башня из белого каркаса в лесах, крылья без стекла",
+   "night": "стройка, света нет",
+   "orientation": "",
+   "note": "реконструкция до сентября 2027: после открытия переделать; высоты — оценка"
+  },
+  "w1332451239": {
+   "status": "confirmed",
+   "source": "Esri, версия 2026-09-24",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "три плёночные теплицы сверху",
+   "night": "оценка",
+   "orientation": "",
+   "note": "фасады — оценка"
+  },
+  "w1270586832": {
+   "status": "confirmed",
+   "source": "Esri, версия 2026-09-24",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "две двускатные теплицы с белым корпусом",
+   "night": "оценка",
+   "orientation": "",
+   "note": "фасады — оценка"
+  },
+  "w1332451203": {
+   "status": "confirmed",
+   "source": "Esri, версия 2026-09-24",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "красно-коричневая двускатная крыша",
+   "night": "оценка",
+   "orientation": "",
+   "note": "стены — оценка"
+  },
+  "botanic-pergola": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "светлая решётка на парах колонн, прямой и наклонной; волнистые деревянные лежаки",
+   "night": "оценка",
+   "orientation": "",
+   "note": "линия по OSM 1185775694"
+  },
+  "botanic-roses": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "порталы из бруса, розы, гирлянды лампочек",
+   "night": "гирлянды видны на фото",
+   "orientation": "",
+   "note": "две перголы по снимку 2026-09-24"
+  },
+  "botanic-amphitheatre": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "круглые ступени с деревянными сиденьями у пруда",
+   "night": "оценка",
+   "orientation": "",
+   "note": "на месте углублён; в модели ступени подняты, рельеф не вырезается"
+  },
+  "botanic-tea": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "белый домик с круглым окном, коричневая крыша, бамбуковая ограда",
+   "night": "оценка",
+   "orientation": "",
+   "note": "место — навес из OSM"
+  },
+  "botanic-bridge": {
+   "status": "confirmed",
+   "source": "https://www.google.com/search?udm=2&q=ботанический+сад+алматы",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "чёрный горбатый мостик",
+   "night": "оценка",
+   "orientation": "",
+   "note": "место — тёмный настил на снимке 2025-10-23"
+  },
+  "botanic-kurgan": {
+   "status": "confirmed",
+   "source": "OSM 1295602120",
+   "year": null,
+   "date": "2026-12-30",
+   "seen": "контур кургана и отметка стелы",
+   "night": "оценка",
+   "orientation": "",
+   "note": "высота и число камней — оценка"
+  }
+ }
+}

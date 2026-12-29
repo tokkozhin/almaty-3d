@@ -1,0 +1,32 @@
+{
+ "template": "sezam: tower",
+ "houses": {
+  "w437276345": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.885193,43.204304&panorama%5Bdirection%5D=90,28&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западная сторона целиком: каменный низ в три этажа, выгнутые витражи, балконы посередине",
+   "orientation": "",
+   "note": "контур OSM сдвинут на −6,5; +3,6 м по снимку Esri 2025-10-23; дворовая сторона — по аналогии"
+  },
+  "w437276329": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.886129,43.203925&panorama%5Bdirection%5D=10,45&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южный торец и западная сторона",
+   "orientation": "",
+   "note": "контур OSM сдвинут на −6,5; +3,6 м по снимку Esri 2025-10-23"
+  },
+  "w1165341488": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.886129,43.203925&panorama%5Bdirection%5D=10,45&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южная сторона целиком",
+   "orientation": "",
+   "note": "план снят со снимка: в OSM только часть цоколя"
+  }
+ }
+}

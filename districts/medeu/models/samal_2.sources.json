@@ -1,0 +1,212 @@
+{
+ "template": "samal_2.house",
+ "houses": {
+  "w240947859": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.95214,43.22832&panorama[direction]=350,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 55, южный фасад: лоджия и гранёный балкон, кремово-жёлтая краска",
+   "orientation": "двор на север",
+   "note": "дворовый фасад — по образцу дома 51"
+  },
+  "w240947860": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.951376,43.228953&panorama[direction]=90,18",
+   "year": 2017,
+   "date": "2026-12-26",
+   "seen": "дом 56, часть западной стены, панорама 2017 года: два окна у края, серая и рыжая краска",
+   "orientation": "двор на запад",
+   "note": "виден только угол; остальное — по дому 49"
+  },
+  "w1368154499": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.952337,43.228866&panorama[direction]=150,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 53, северный фасад; южный — частично: рыжие полосы, лестница, гранёные балконы",
+   "orientation": "двор на север",
+   "note": ""
+  },
+  "w1368154500": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.953293,43.22841&panorama[direction]=350,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 52, южный фасад: лоджия, гранёный балкон",
+   "orientation": "двор на север",
+   "note": ""
+  },
+  "w1368154501": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.953293,43.22841&panorama[direction]=350,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 51, южный фасад и восточный торец: 9 этажей: лоджия, гранёные балконы, глухой торец; высота по кадру около 26,5 м",
+   "orientation": "двор на север",
+   "note": "двор закрыт деревьями, раскладка — оценка"
+  },
+  "w1368154502": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.95386,43.229128&panorama[direction]=275,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 50, восточный и часть западного фасада: сдвоенные балконы, корзины кондиционеров",
+   "orientation": "двор на запад",
+   "note": ""
+  },
+  "w1368154503": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.95386,43.229128&panorama[direction]=275,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 49, восточный и западный фасады, северный торец: сдвоенный балкон, магазины; во дворе рыжая полоса, лестница, подъезд",
+   "orientation": "двор на запад",
+   "note": "образец прямого корпуса"
+  },
+  "w1368154504": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.95386,43.229128&panorama[direction]=90,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 32, западный фасад: кремовая краска, окна лестницы, гранёный балкон",
+   "orientation": "двор на запад",
+   "note": "восточный фасад — оценка"
+  },
+  "w1368154505": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.95386,43.229128&panorama[direction]=90,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 31, западный фасад: то же, магазины внизу",
+   "orientation": "двор на запад",
+   "note": "восточный фасад — оценка"
+  },
+  "w1368154506": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954812,43.228532&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 30, южный фасад: магазины, лоджия, гранёный балкон",
+   "orientation": "двор на север",
+   "note": "двор — оценка"
+  },
+  "w1368154507": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954812,43.228532&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 29, южный фасад и восточный торец: кремовая краска",
+   "orientation": "двор на север",
+   "note": "торец на деле жёлтый; двор — оценка"
+  },
+  "w1368154508": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955585,43.228591&panorama[direction]=290,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 28, восточный фасад и южный торец: сдвоенный балкон, магазины, жёлтая краска",
+   "orientation": "двор на запад",
+   "note": "двор — оценка"
+  },
+  "w1368154509": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955326,43.229556&panorama[direction]=200,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 27, северный фасад: 9 этажей, лоджия, лестница, гранёный балкон, некрашеные панели",
+   "orientation": "двор на север",
+   "note": "южный фасад — оценка"
+  },
+  "w1368154510": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955764,43.228586&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 26, южный фасад: бледно-розовая краска, магазины",
+   "orientation": "двор на север",
+   "note": "двор — оценка"
+  },
+  "w1368154511": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955764,43.228586&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 25, южный фасад — частично, восточный торец: розовая краска",
+   "orientation": "двор на север",
+   "note": "двор — оценка"
+  },
+  "w1368154512": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.956849,43.228735&panorama[direction]=300,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 24, восточный фасад; западный — издали: сдвоенный балкон, розовая краска",
+   "orientation": "двор на запад",
+   "note": ""
+  },
+  "w1368154513": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.956063,43.22961&panorama[direction]=165,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 23, северный фасад и западный торец: лоджия, лестница, магазины, некрашеные панели, рыжий торец",
+   "orientation": "двор на север",
+   "note": "южный фасад — оценка"
+  },
+  "w1368154514": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957117,43.228706&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 21, южный фасад: коралловая краска, магазины",
+   "orientation": "двор на север",
+   "note": "двор — оценка"
+  },
+  "w1368154515": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957117,43.228706&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 20, южный фасад и восточный торец: коралловая краска, лоджия, гранёные балконы",
+   "orientation": "двор на север",
+   "note": "стеклянная пристройка кафе не сделана; двор — оценка"
+  },
+  "w1368154516": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957638,43.228794&panorama[direction]=350,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 19, южный торец, восточный фасад сбоку: розовая краска",
+   "orientation": "двор на запад",
+   "note": "сторона двора — по дому 49"
+  },
+  "w1368154517": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957922,43.229833&panorama[direction]=200,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 18, северный фасад и восточный торец: некрашеные панели, коралловый торец",
+   "orientation": "двор на север",
+   "note": "южный фасад — оценка"
+  },
+  "w1368154518": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.958025,43.22882&panorama[direction]=345,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 17, южный фасад: коралловая краска, лоджия, гранёные балконы",
+   "orientation": "двор на север",
+   "note": "двор — оценка"
+  },
+  "w240947857": {
+   "status": "skipped",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.95214,43.22832&panorama[direction]=350,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 54: мятная плитка, выгнутый стеклянный фасад",
+   "orientation": "",
+   "note": "другой архитектуры, нужна своя модель"
+  }
+ }
+}

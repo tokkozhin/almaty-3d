@@ -1,0 +1,68 @@
+{
+ "template": "dostyk_162.tower",
+ "houses": {
+  "p188": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957906,43.234336&panorama[direction]=85,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад: плитка, дуговые бирюзовые витражи, срезанные стеклянные углы, купол",
+   "orientation": "",
+   "note": ""
+  },
+  "p193": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957906,43.234336&panorama[direction]=85,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад, как у p188",
+   "orientation": "",
+   "note": ""
+  },
+  "p183": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957906,43.234336&panorama[direction]=85,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "видна часть за p188",
+   "orientation": "",
+   "note": "по образцу p188"
+  },
+  "p198": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957906,43.234336&panorama[direction]=85,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "не видна с улицы, по образцу p188 и форме крыши на снимке"
+  },
+  "p203": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957906,43.234336&panorama[direction]=85,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "не видна с улицы, по образцу p188 и форме крыши на снимке"
+  },
+  "p208": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.957906,43.234336&panorama[direction]=85,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "не видна с улицы, по образцу p188 и форме крыши на снимке"
+  },
+  "w1460019380": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.958682,43.233985&panorama[direction]=80,28",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "бирюзовый витраж, красный портал Original Market",
+   "orientation": "",
+   "note": ""
+  }
+ }
+}

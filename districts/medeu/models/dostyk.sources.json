@@ -1,0 +1,69 @@
+{
+ "template": "dostyk",
+ "houses": {
+  "r19439823": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956670,43.244641&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с запада, северо-запада, севера, юга и с улицы Зенкова: соты лоджий, торцы с парами окон, венец с зубцами, золотой пояс стилобата, Elegant Hall",
+   "note": "высота 86 м до венца — из прежней модели; внутренние дворы у бассейна видны только на снимке"
+  },
+  "w53280121": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.958523,43.243096&panorama[full]=true",
+   "year": 2023,
+   "date": "2026-12-26",
+   "seen": "с площади, с юга и северо-востока: витраж в 22 оси, парные белые пилоны, золотые кессоны только со стороны площади",
+   "note": "ширина лестницы и вынос свеса — оценка"
+  },
+  "w1263428387": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.957031,43.243150&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с запада: пьедестал из красного гранита, фигура в чапане",
+   "note": ""
+  },
+  "w51155893": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.958226,43.242519&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с запада и северо-запада: наклонное стекло, вывеска на кровле",
+   "note": "сторона к тросу не видна"
+  },
+  "p774": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.957641,43.242479&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с севера: складки, рельеф, синие полосы и низ",
+   "note": "остальные стороны повторяют северную — оценка"
+  },
+  "w428922432": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.958226,43.242519&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с севера и запада: синие ленты, белая рама, лобби со скруглённой рамой",
+   "note": "южная и восточная стороны — оценка"
+  },
+  "w1420967930": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956762,43.243935&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с Достыка: узкие простенки, тёмная лента, верхний ярус",
+   "note": "высота 17,8 м по панораме, в базе 15 м"
+  },
+  "w1459001135": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956891,43.242742&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "угол Достык — Абая: пилястры, арочные окна, зелёный цоколь, лоджия с аркой",
+   "note": "сторона двора — оценка"
+  }
+ }
+}

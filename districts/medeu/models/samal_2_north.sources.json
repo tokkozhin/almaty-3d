@@ -1,0 +1,122 @@
+{
+ "template": "samal_2_north.house",
+ "houses": {
+  "w51214878": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954504,43.232590&panorama[direction]=170,28",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 87, северный фасад: серый бетон, гранёные балконы, рыжие вставки",
+   "orientation": "",
+   "note": ""
+  },
+  "w51214879": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954504,43.232590&panorama[direction]=170,28",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 86, часть северного фасада: серый бетон, гранёные балконы, рыжие вставки",
+   "orientation": "",
+   "note": ""
+  },
+  "w51214877": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w51214876": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w240947884": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w439077635": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w439077634": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w439077633": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w51214869": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w1426800819": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w51214875": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w439077636": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  },
+  "w439077638": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "фасад не сверен с панорамой, взят по домам 86–87 того же ряда"
+  }
+ }
+}

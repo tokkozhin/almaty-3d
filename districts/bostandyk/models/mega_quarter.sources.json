@@ -1,0 +1,91 @@
+{
+ "template": "mega_quarter: floors, panel9",
+ "mega": {
+  "source": "https://bes.media/news/mega-alma-ata-zavershaet-modernizatsiyu-pochti-na-21-mlrd-tenge/",
+  "date": "2026-12-26",
+  "note": "материалы Mega-1 — по рендерам обновлённого фасада; в мозаике Esri 17.12.2026 кровля ещё голубая, свод полосатый, южная часть перекрыта. Готовый вид проверить по новой съёмке"
+ },
+ "houses": {
+  "w196855110": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.895658,43.203843",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юга и запада: жёлтые стены, оранжевые полосы, фронтон, витраж спортзала",
+   "orientation": "",
+   "note": "северные корпуса — форма крыш по снимку, окна — оценка"
+  },
+  "r7382774": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.897107,43.202500",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с севера: серо-бежевые панели, рыжие фронтоны, железная лестница",
+   "orientation": "",
+   "note": "дворовые фасады — оценка"
+  },
+  "w1431695234": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894196,43.203398",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с запада: каркас в четыре этажа, стройка",
+   "orientation": "",
+   "note": "школа достроена позже съёмки: отделка — оценка, крыши — мозаика Esri 17.12.2026"
+  },
+  "w196855080": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894007,43.206839",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с востока: бежевые стены, синие ленты, наклонный верх, надпись",
+   "orientation": "",
+   "note": "сторона двора — оценка"
+  },
+  "w51917615": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894290,43.197604",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с востока: жёлтая плитка, синие лоджии столбами, торговый ряд",
+   "orientation": "",
+   "note": "западная сторона — оценка"
+  },
+  "w51917502": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894291,43.198165",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с востока: рыжий короб с вывеской",
+   "orientation": "",
+   "note": ""
+  },
+  "w250285186": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894290,43.196776",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с востока: жёлтые стены, полукруглые эркеры, белые лоджии",
+   "orientation": "",
+   "note": "западная сторона — оценка"
+  },
+  "w51917566": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894290,43.196776",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "глухой бетонный торец, девять этажей",
+   "orientation": "",
+   "note": "продольные стороны — оценка"
+  },
+  "w51917565": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.894290,43.196776",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по соседнему дому 283, свой фасад не виден"
+  }
+ }
+}

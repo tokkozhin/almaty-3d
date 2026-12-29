@@ -1,0 +1,101 @@
+{
+ "template": "dostyk_homes",
+ "houses": {
+  "w1454669210": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956407,43.246507&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с проспекта: ряды лоджий, Navat, Halyk, MonAmie",
+   "note": "двор не виден — оценка"
+  },
+  "w51155809": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.958240,43.245463&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юга, запада и востока: лоджии, балконы западного торца, глухой восточный",
+   "note": "куб Möte поставлен на глаз"
+  },
+  "w51155804": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956497,43.245804&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с проспекта: плитка, балконы-коробки, вывески",
+   "note": "двор повторяет улицу — оценка"
+  },
+  "w51155801": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956581,43.245325&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с перекрёстка: южный фасад, глухой торец, щит на крыше",
+   "note": "двор — оценка"
+  },
+  "w1454671184": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.956430,43.246363&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с востока: серые стены, стояк белых балконов",
+   "note": "остальные стороны по контуру — оценка"
+  },
+  "w249953479": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.958913,43.245506&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юга: пояса, лоджии, башня лестницы",
+   "note": "сторона двора — оценка"
+  },
+  "w51155793": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.955769,43.243065&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с проспекта Абая: выступы лестниц, балконы, крыша",
+   "note": "двор повторяет улицу — оценка"
+  },
+  "w1164322011": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.959883,43.245607&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с северо-запада: белые торцы, синие стояки",
+   "note": "в базе 9 этажей и 29,7 м; по панораме около 46 м (два корпуса с двух направлений), 14 этажей"
+  },
+  "w1164322012": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.959883,43.245607&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с северо-запада: белые торцы, синие стояки",
+   "note": "в базе 9 этажей и 29,7 м; по панораме около 46 м (два корпуса с двух направлений), 14 этажей; корпус закрыт соседними, вид по аналогии"
+  },
+  "w1164322013": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.959883,43.245607&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с северо-запада: белые торцы, синие стояки",
+   "note": "в базе 9 этажей и 29,7 м; по панораме около 46 м (два корпуса с двух направлений), 14 этажей; корпус закрыт соседними, вид по аналогии"
+  },
+  "w1164322014": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.959883,43.245607&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с северо-запада: белые торцы, синие стояки",
+   "note": "в базе 9 этажей и 29,7 м; по панораме около 46 м (два корпуса с двух направлений), 14 этажей; корпус закрыт соседними, вид по аналогии"
+  },
+  "w1164322015": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.959883,43.245607&panorama[full]=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с северо-запада: белые торцы, синие стояки",
+   "note": "в базе 9 этажей и 29,7 м; по панораме около 46 м (два корпуса с двух направлений), 14 этажей"
+  }
+ }
+}

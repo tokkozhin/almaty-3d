@@ -1,0 +1,128 @@
+{
+ "template": "mega_panels: lattice9, office",
+ "houses": {
+  "w51917610": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.893290,43.195978",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юга: 9 этажей, охристые панели, белые раскосы на лоджиях",
+   "orientation": "",
+   "note": ""
+  },
+  "w51917611": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.893290,43.195978",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "тот же корпус через двор: крыша и размеры на снимке Esri совпадают",
+   "orientation": "",
+   "note": "сам фасад на панораме не снят"
+  },
+  "w51917852": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.885939,43.200013",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с запада и востока: раскосы накрест, серые экраны, рыжий аттик",
+   "orientation": "",
+   "note": ""
+  },
+  "w51917856": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.885551,43.203204",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с востока: 8 этажей, раскосы, коричневые экраны, глухой торец на север",
+   "orientation": "",
+   "note": ""
+  },
+  "r445019": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.889258,43.207400",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с северо-востока: травертиновая плитка, 3 ряда окон, глухой зал",
+   "orientation": "",
+   "note": "двор — оценка"
+  },
+  "w51917503": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.891488,43.198341",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юго-востока: красный кирпич, ленты окон под карнизом, серый цоколь",
+   "orientation": "",
+   "note": "западная сторона закрыта деревьями"
+  },
+  "w1120792303": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.897771,43.200454",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с севера: стеклянный фасад, тёмный портал",
+   "orientation": "",
+   "note": "боковые стены — оценка"
+  },
+  "w253315399": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.890861,43.205485",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юго-запада: 3 этажа, кремовые стены, светлая скатная крыша",
+   "orientation": "",
+   "note": ""
+  },
+  "w51917607": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.888555,43.195958",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с юго-запада, сквозь деревья: 2 этажа, жёлтый с зелёным, красная крыша",
+   "orientation": "",
+   "note": "рисунок простенков — оценка"
+  },
+  "w51917846": {
+   "status": "skipped",
+   "source": "",
+   "seen": "",
+   "note": "виден только снимок; совпадения размеров с домом 10 мало",
+   "date": "2026-12-26"
+  },
+  "w51917901": {
+   "status": "skipped",
+   "source": "",
+   "seen": "",
+   "note": "панорамы рядом нет",
+   "date": "2026-12-26"
+  },
+  "w51917904": {
+   "status": "skipped",
+   "source": "",
+   "seen": "",
+   "note": "фасад закрыт деревьями",
+   "date": "2026-12-26"
+  },
+  "w51917807": {
+   "status": "skipped",
+   "source": "",
+   "seen": "",
+   "note": "фасад закрыт деревьями",
+   "date": "2026-12-26"
+  },
+  "w51917823": {
+   "status": "skipped",
+   "source": "",
+   "seen": "",
+   "note": "панорамы рядом нет",
+   "date": "2026-12-26"
+  },
+  "w1576777741": {
+   "status": "skipped",
+   "source": "",
+   "seen": "",
+   "note": "строится: на снимке перекрытия без стен",
+   "date": "2026-12-26"
+  }
+ }
+}

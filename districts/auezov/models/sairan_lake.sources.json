@@ -1,0 +1,15 @@
+{"date": "2026-12-25",
+ "plan": "OSM (контур озера, набережные, понтоны, пергола) и мозаика Esri Wayback, живая 24.09–17.12.2026: озеро спущено, набережные готовы",
+ "sources": ["orda.kz", "bes.media", "cmn.kz", "tengrinews.kz", "informburo.kz", "kapital.kz", "gov.kz"],
+ "objects": {
+  "w1385065554": {"status": "confirmed", "seen": "фото сдачи: два ряда стоек, решётка, полотнища", "note": "высота 6 м — из OSM"},
+  "sairan-intake": {"status": "confirmed", "seen": "фото и снимок: П-образная площадка на сваях, щиты SAYRAN"},
+  "sairan-sails": {"status": "confirmed", "seen": "фото монтажа: мачта и красные полотнища", "note": "высота мачты и вынос концов — оценка по фото"},
+  "sairan-arch": {"status": "confirmed", "seen": "фото с Толе би", "note": "высоты пилонов — оценка по росту людей"},
+  "sairan-west-pavilions": {"status": "estimate", "seen": "план — по снимку", "note": "фасад — по рендеру проекта, фото нет"},
+  "sairan-lotus-wall": {"status": "confirmed", "seen": "снимок и OSM"},
+  "sairan-skate": {"status": "confirmed", "seen": "фото и снимок", "note": "высоты рамп — оценка"},
+  "sairan-football": {"status": "confirmed", "seen": "фото ограды и снимок"},
+  "sairan-dome": {"status": "estimate", "seen": "белый круг 7–8 м на снимке", "note": "форма купола — догадка по тени"},
+  "sairan-kids": {"status": "estimate", "seen": "круги и площадки — снимок, деревянные комплексы — фото", "note": "расстановка башен внутри площадок — оценка"}},
+ "extra": {"confirmed": "песок, ступени, понтоны, цветной каток, лазерные фонтаны, амфитеатр", "estimate": "места вышек спасателей и лежаков, шаг мачт освещения, листья лотосов, трассы велопарка"}}

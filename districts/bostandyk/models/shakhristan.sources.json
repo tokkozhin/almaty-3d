@@ -1,0 +1,86 @@
+{
+ "template": "shakhristan: block (секция), apse (скруглённая башня)",
+ "houses": {
+  "w437276301": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.884890,43.205099&panorama%5Bdirection%5D=80,35&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "вид с Навои: скруглённая северная башня с арками, две секции, решётки, эркеры, башенка на юге",
+   "orientation": "",
+   "note": "с двора — 2017 год"
+  },
+  "w700481070": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.884890,43.205099&panorama%5Bdirection%5D=25,22&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "скруглённая южная башня в 17 жилых этажей, решётки с трёх сторон",
+   "orientation": "",
+   "note": ""
+  },
+  "w700481069": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.885763,43.206004&panorama%5Bdirection%5D=290,20&panorama%5Bfull%5D=true",
+   "year": 2017,
+   "date": "2026-12-26",
+   "seen": "плоская дворовая стена с решёткой",
+   "orientation": "",
+   "note": ""
+  },
+  "w700481068": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.884340,43.206694&panorama%5Bdirection%5D=80,28&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с Навои: решётка в каждой секции, средние секции без эркеров, уступы крыш",
+   "orientation": "",
+   "note": "контур OSM грубый: стены взяты с крыши на снимке с поправкой на наклон; раскладка северной секции — оценка"
+  },
+  "w437276293": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.887869,43.205257&panorama%5Bdirection%5D=270,20&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "с реки: тёмный каменный низ в два этажа, решётки, эркеры; торец на Торайгырова — https://yandex.kz/maps/?panorama%5Bpoint%5D=76.887589,43.204228&panorama%5Bdirection%5D=0,45&panorama%5Bfull%5D=true",
+   "orientation": "",
+   "note": ""
+  },
+  "w437276351": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.886377,43.205764&panorama%5Bdirection%5D=0,5&panorama%5Bfull%5D=true",
+   "year": 2017,
+   "date": "2026-12-26",
+   "seen": "дворовая сторона и северный торец",
+   "orientation": "",
+   "note": ""
+  },
+  "w437276063": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.886699,43.206969&panorama%5Bdirection%5D=230,22&panorama%5Bfull%5D=true",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "сторона реки и угловая башенка",
+   "orientation": "",
+   "note": ""
+  },
+  "w437276304": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.885571,43.205764&panorama%5Bdirection%5D=80,15&panorama%5Bfull%5D=true",
+   "year": 2017,
+   "date": "2026-12-26",
+   "seen": "западная и южная стороны",
+   "orientation": "",
+   "note": "северная и восточная — по аналогии"
+  },
+  "w437276347": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.886377,43.205764&panorama%5Bdirection%5D=190,5&panorama%5Bfull%5D=true",
+   "year": 2017,
+   "date": "2026-12-26",
+   "seen": "северный торец и двухэтажное крыло; западная сторона из двора",
+   "orientation": "",
+   "note": "восточная сторона башни — по аналогии"
+  }
+ }
+}
