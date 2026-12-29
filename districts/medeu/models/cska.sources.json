@@ -1,0 +1,41 @@
+{
+ "template": "",
+ "houses": {
+  "w240066536": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/org/tsska/164251966482/gallery/",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "входной корпус с юга: портик с красной вывеской ФТК «ЦСКА», бирюзовые рамы, белые панели; служебный вход",
+   "orientation": "",
+   "note": "даты у фото нет. Центр переименован в KIA Tennis Park 16.10.2026 (nur.kz/sport/tennis/2443872): вывеска могла смениться. Верх зала и высота — оценка"
+  },
+  "w228465133": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/org/qr_qorghanys_ministrligining_armiya_ortalyq_sport_kluby/91528204892/gallery/",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "главный вход: лестница, синий козырёк, светлая плитка, ленточные окна; южное крыло — с панорамы 2024 https://yandex.kz/maps/?l=stv&panorama[point]=76.955320,43.236350&panorama[direction]=300,3",
+   "orientation": "",
+   "note": "место входа на северном фасаде и двор — оценка; это спортивный клуб, не школа"
+  },
+  "m4dcc178755e1": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955320,43.236350&panorama[direction]=300,3",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "грунтовые корты с зелёным ограждением; в базе ошибочно записаны зданием",
+   "orientation": "",
+   "note": "размеры и места девяти кортов — из данных OSM; ограждение — по панораме"
+  },
+  "m30454bcefd16": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955320,43.236350&panorama[direction]=300,3",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "грунтовые корты с зелёным ограждением; в базе ошибочно записаны зданием",
+   "orientation": "",
+   "note": "размеры и места девяти кортов — из данных OSM; ограждение — по панораме"
+  }
+ }
+}

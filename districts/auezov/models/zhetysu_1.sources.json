@@ -1,0 +1,233 @@
+{
+ "template": "zhetysu_1.block",
+ "houses": {
+  "w47427218": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.839525,43.219974&panorama[direction]=330,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "восточный фасад и южный торец",
+   "orientation": "порталы на запад и восток",
+   "note": ""
+  },
+  "w47427245": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.838799,43.219896&panorama[direction]=5,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад, подъезд",
+   "orientation": "порталы на запад",
+   "note": ""
+  },
+  "w47427244": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.838132,43.220865&panorama[direction]=60,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад, частично за деревьями",
+   "orientation": "порталы на запад",
+   "note": ""
+  },
+  "w47427226": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.838132,43.220865&panorama[direction]=60,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад, частично за деревьями",
+   "orientation": "порталы на запад",
+   "note": ""
+  },
+  "w47427225": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "порталы на запад",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427224": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "порталы на запад",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427239": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.837562,43.222164&panorama[direction]=80,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад: контрольный дом, шаблон подошёл",
+   "orientation": "порталы на запад",
+   "note": ""
+  },
+  "w47427238": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.837562,43.222164&panorama[direction]=80,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад, частично за деревьями",
+   "orientation": "порталы на запад",
+   "note": ""
+  },
+  "w47427235": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "порталы на запад",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427234": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "порталы на запад",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427232": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "порталы на запад",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427231": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "порталы на запад",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427246": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.839525,43.219974&panorama[direction]=330,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южный фасад",
+   "orientation": "",
+   "note": ""
+  },
+  "w47427227": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.838799,43.219896&panorama[direction]=5,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южный фасад",
+   "orientation": "",
+   "note": ""
+  },
+  "w47427243": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427241": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427240": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.837562,43.222164&panorama[direction]=80,18",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "фрагмент фасада",
+   "orientation": "",
+   "note": ""
+  },
+  "w47427236": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427233": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427242": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.839566,43.221792&panorama[direction]=330,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "край южного фасада и восточный торец",
+   "orientation": "",
+   "note": ""
+  },
+  "w47427223": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama[point]=76.839566,43.221792&panorama[direction]=330,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южный фасад издалека",
+   "orientation": "",
+   "note": ""
+  },
+  "w47427222": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427221": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "отдельно не осмотрен: тот же ансамбль и габариты"
+  },
+  "w47427220": {
+   "status": "skipped",
+   "source": "",
+   "date": "2026-12-26",
+   "seen": "",
+   "note": "дом 39 на панораме не осмотрен"
+  },
+  "w47427219": {
+   "status": "skipped",
+   "source": "",
+   "date": "2026-12-26",
+   "seen": "",
+   "note": "дом 38 на панораме не осмотрен"
+  },
+  "w196736624": {
+   "status": "skipped",
+   "source": "",
+   "date": "2026-12-26",
+   "seen": "",
+   "note": "дом 43 на панораме не осмотрен"
+  }
+ }
+}

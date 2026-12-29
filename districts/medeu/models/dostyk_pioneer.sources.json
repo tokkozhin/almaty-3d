@@ -1,0 +1,68 @@
+{
+ "template": "",
+ "houses": {
+  "w1458785469": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.958053,43.235803&panorama[direction]=95,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад: эркеры, ротонды, гранитный цоколь",
+   "orientation": "",
+   "note": "восточная сторона — оценка по западной"
+  },
+  "w1458785454": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.959692,43.237126&panorama[direction]=130,28",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "северо-западная сторона: белая плитка, голубые балконы, венцы",
+   "orientation": "",
+   "note": "остальные стороны — оценка"
+  },
+  "w1458785471": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.959508,43.235623&panorama[direction]=60,25",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южный угол: стекло и бежевый камень",
+   "orientation": "",
+   "note": "высота с панорамы, в базе 29,7 м"
+  },
+  "w1458785470": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.959508,43.235623&panorama[direction]=60,25",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад: стеклянные углы, две оси окон",
+   "orientation": "",
+   "note": ""
+  },
+  "w1458785472": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.959508,43.235623&panorama[direction]=140,25",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "северный угол: песчаник, витражи, галерея на буром цоколе",
+   "orientation": "",
+   "note": ""
+  },
+  "w1458785473": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.960481,43.235416&panorama[direction]=280,22",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "восточный фасад: зелёные витражи между окнами",
+   "orientation": "",
+   "note": "западный фасад — оценка"
+  },
+  "w1458785483": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.958201,43.235047&panorama[direction]=100,12",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад: три этажа стекла над рамами",
+   "orientation": "",
+   "note": "высота с панорамы, в базе 14,7 м"
+  }
+ }
+}

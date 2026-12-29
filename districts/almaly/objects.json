@@ -1,0 +1,15 @@
+{
+ "arbat-tsum": {"wall": "#c9b896", "roof": "#2f55ad", "accent": "#a35c38", "source": "спутник Esri 23.10.2025: синяя кровля; панорама Яндекса 2024"},
+ "arbat-ring": {"wall": "#b5492f", "source": "панорама Яндекса 2024: красно-оранжевое кольцо, бирюзовая плашка"},
+ "arbat-oqy": {"wall": "#6d6f70", "source": "панорама Яндекса 2024"},
+ "panfilov-apple-1": {"wall": "#1f8f80", "accent": "#a9dccf", "source": "панорама Яндекса 2024: бирюзовое яблоко с узором"},
+ "panfilov-apple-2": {"wall": "#5fb64f", "accent": "#c9ecb4", "source": "панорама Яндекса 2024: зелёное яблоко"},
+ "panfilov-apple-3": {"wall": "#c0282c", "accent": "#efc9bd", "source": "панорама Яндекса 2024: красное яблоко"},
+ "arbat-play": {"wall": "#8f9598", "source": "панорама Яндекса 2024"},
+ "panfilov-play": {"wall": "#8f9598", "source": "панорама Яндекса 2024"},
+ "almaly-canopy-1": {"wall": "#8f8a83", "source": "панорама Яндекса 2024, спутник 23.10.2025"},
+ "almaly-canopy-2": {"wall": "#8f8a83", "source": "панорама Яндекса 2024, спутник 23.10.2025"},
+ "arbat-cascade-1": {"wall": "#ddd8cc", "source": "спутник Esri 23.10.2025: светлый камень"},
+ "arbat-cascade-2": {"wall": "#ddd8cc", "source": "спутник Esri 23.10.2025: светлый камень"},
+ "panfilov-kiosk": {"wall": "#b3202a", "source": "панорама Яндекса 2024: красный киоск-купол"}
+}

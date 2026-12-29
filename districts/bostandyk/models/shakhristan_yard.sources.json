@@ -1,0 +1,14 @@
+{
+ "template": "shakhristan_yard",
+ "houses": {
+  "w1165341494": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?panorama%5Bpoint%5D=76.886377,43.205764&panorama%5Bdirection%5D=270,2&panorama%5Bfull%5D=true",
+   "year": 2017,
+   "date": "2026-12-26",
+   "seen": "фонтан с порталом, пергола, павильоны с решётками, клумбы, беседки за оградой; второй вид — https://yandex.kz/maps/?panorama%5Bpoint%5D=76.885571,43.205764&panorama%5Bdirection%5D=80,15&panorama%5Bfull%5D=true",
+   "orientation": "",
+   "note": "раскладка — снимок Esri 2025-10-23; северная часть двора и двор «Сезама» — только по спутнику, въездная арка — панорама 2024; высоты мелочей — оценка"
+  }
+ }
+}

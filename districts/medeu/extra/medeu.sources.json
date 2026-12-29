@@ -1,0 +1,6 @@
+{
+ "date": "2026-12-29",
+ "rink": {"source": "места восьми осветительных ферм — OSM; фото https://commons.wikimedia.org/wiki/Category:Medeu", "estimate": "яркость прожекторов, места флагштоков и пилона с вывеской"},
+ "station": {"source": "фото Wikimedia Commons 2021 и снимок Esri z19: круглый навес, парковка", "estimate": "места и яркость фонарей"},
+ "dam": {"source": "ось лестницы и гребня — OSM", "estimate": "шаг и яркость светильников"}
+}

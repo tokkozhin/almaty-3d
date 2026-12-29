@@ -1,0 +1,41 @@
+{
+ "template": "",
+ "houses": {
+  "w1464454166": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954209,43.234183&panorama[direction]=165,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "северный и западный фасады: стекло в каменной раме, золочёные купола порталов",
+   "orientation": "",
+   "note": ""
+  },
+  "w240947837": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.953223,43.233760&panorama[direction]=235,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "северо-восточная сторона: бурый камень, кремовые эркеры",
+   "orientation": "",
+   "note": "двор — оценка"
+  },
+  "w189199958": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.953272,43.233229&panorama[direction]=70,8",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "виден только западный край: тёмный карниз и лента окон",
+   "orientation": "",
+   "note": "витрины — оценка"
+  },
+  "w51214896": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.959052,43.232797&panorama[direction]=60,20",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный фасад: стеклянные барабаны",
+   "orientation": "",
+   "note": "высота с панорамы, в базе 29,7 м"
+  }
+ }
+}

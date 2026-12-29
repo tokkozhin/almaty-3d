@@ -1,0 +1,14 @@
+{
+ "template": "",
+ "houses": {
+  "p908": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955179,43.234374&panorama[direction]=150,10",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "пять точек: северо-запад, север, площадь, Достык, юг; витраж под волной, марки, куб, павильон, крыло",
+   "orientation": "",
+   "note": "западная сторона у рампы не видна — оценка; также https://yandex.kz/maps/?l=stv&panorama[point]=76.958974,43.233354&panorama[direction]=280,8"
+  }
+ }
+}

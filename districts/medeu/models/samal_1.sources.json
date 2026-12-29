@@ -1,0 +1,145 @@
+{
+ "template": "",
+ "houses": {
+  "w1370482470": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954209,43.234183&panorama[direction]=40,25",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 19 с юго-запада: белые панели, гранёные балконы, розовый верх",
+   "orientation": "",
+   "note": ""
+  },
+  "w1370482474": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.952089,43.234039&panorama[direction]=10,14",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 32, часть южного фасада",
+   "orientation": "",
+   "note": ""
+  },
+  "w1370482476": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.952089,43.234039&panorama[direction]=10,14",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 33, часть южного фасада",
+   "orientation": "",
+   "note": ""
+  },
+  "w1368357302": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 19"
+  },
+  "w1370482471": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 19"
+  },
+  "w1370482472": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 19"
+  },
+  "w1370482473": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 19"
+  },
+  "w1370482475": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 19"
+  },
+  "w189199959": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.958201,43.235047&panorama[direction]=270,12",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "дом 6, восточный фасад: арки, охристые экраны, белые рёбра",
+   "orientation": "",
+   "note": "двор — оценка"
+  },
+  "w112965011": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 6"
+  },
+  "w189199952": {
+   "status": "group",
+   "source": "",
+   "year": null,
+   "date": "2026-12-26",
+   "seen": "",
+   "orientation": "",
+   "note": "по дому 6"
+  },
+  "w252584392": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.952791,43.235857&panorama[direction]=300,25",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "восточный лепесток: дуги лоджий, зелёное стекло, жёлтый кирпич",
+   "orientation": "",
+   "note": "другие лепестки — по нему"
+  },
+  "w444588869": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.954960,43.235245&panorama[direction]=110,28",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "западный торец: гранит и белые полосы",
+   "orientation": "",
+   "note": "длинные фасады — оценка"
+  },
+  "w444483687": {
+   "status": "confirmed",
+   "source": "https://yandex.kz/maps/?l=stv&panorama[point]=76.955564,43.234255&panorama[direction]=0,15",
+   "year": 2024,
+   "date": "2026-12-26",
+   "seen": "южный фасад: травертиновые карнизы, витражи, вывеска",
+   "orientation": "",
+   "note": ""
+  },
+  "w1451508527": {
+   "status": "skipped",
+   "source": "",
+   "date": "2026-12-26",
+   "seen": "",
+   "note": "стройка на углу Назарбаева и Сатпаева: здания ещё нет"
+  },
+  "w1460003683": {
+   "status": "skipped",
+   "source": "",
+   "date": "2026-12-26",
+   "seen": "",
+   "note": "стройка: здания ещё нет"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "sairan-intake": {"wall": "#aca79c", "source": "оценка: бетон"},
+ "sairan-sails": {"wall": "#b8322c", "source": "sairan_lake.sources.json: фото монтажа, красные полотнища"},
+ "sairan-arch": {"wall": "#6d655c", "source": "панорама Яндекса 2024, Толе би: тёмный серо-коричневый металл и камень"},
+ "sairan-west-pavilions": {"wall": "#c2ad8e", "roof": "#b9b5ac", "source": "оценка: по рендеру проекта, фото нет"},
+ "sairan-lotus-wall": {"wall": "#a5a299", "source": "оценка: бетон"},
+ "sairan-skate": {"wall": "#9b9a96", "source": "оценка: бетон"},
+ "sairan-football": {"wall": "#5d6863", "source": "оценка: крашеная стальная сетка"},
+ "sairan-dome": {"wall": "#dfded9", "source": "снимок Esri 2026: белый круг"},
+ "sairan-kids": {"wall": "#a37b50", "roof": "#8c6440", "source": "sairan_lake.sources.json: деревянные комплексы"}
+}
