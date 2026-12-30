@@ -98,7 +98,7 @@ else{vec2 h=vB.xy;float r=min(.32,h.y*.4);bool box=vB.z>2.2;
 float Dl=dot(reflectedLight.directDiffuse,vec3(.333)),Al=dot(reflectedLight.indirectDiffuse,vec3(.333)),k=(Al*(1.-ao)+Dl*(1.-sh)*(1.-ao*.8))/max(Al+Dl,1e-4);
 k=mix(1.,k,vA);outgoingLight=glow*vA;
 #ifdef USE_FOG
-{float fade=exp(-uAir[0].x*max(length(vAir)-uAir[0].z,0.)*.7);k=mix(1.,k,fade);}
+{float fade=exp(-uAir[0].x*max(length(vAir)-uAir[0].z,0.)*.7);if(uSmog[0].x>0.){vec3 t;float l=length(vAir);smogAt(cameraPosition,vAir/max(l,1e-3),l,t);fade*=t.g;}k=mix(1.,k,fade);}
 #endif
 diffuseColor.a=1.-linearToOutputTexel(vec4(vec3(k),1.)).r;
 gl_FragColor=vec4(outgoingLight,diffuseColor.a);`).replace('#include <fog_fragment>','').replace('#include <tonemapping_fragment>','')}

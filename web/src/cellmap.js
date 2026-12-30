@@ -4,6 +4,7 @@ import {D,clock,ease} from './fade.js'
 import {still} from './still.js'
 import {SNOW_HEAD,SNOW_PART} from './snow.js'
 import {WEAR_VERT,WEAR_FRAG,PAINT_HEAD,PAINT_COLOR} from './wear.js'
+import {SMOG_GLSL,smogUni} from './stage/smog.js'
 import {FACADE_FRAG,FACADE_COLOR,facadeFrag} from './facade.js'
 
 // Подробный город в слое «Детализировано»: какие клетки 352 м держать готовыми и как показать их незаметно.
@@ -32,8 +33,8 @@ export function cellmap(city,store){
     s.vertexShader=city.GLSL+PART+s.vertexShader.replace('#include <begin_vertex>',SHOW).replace('#include <project_vertex>',PLACE)
     s.fragmentShader=city.DITHER+'varying vec3 vC;varying float vF,vPt;\n'+PAINT_HEAD+s.fragmentShader.replace('#include <common>','#include <common>\n'+SNOW_HEAD).replace('#include <color_fragment>','diffuseColor.rgb*=vC;'+PAINT_COLOR+SNOW_PART+'\n#ifdef SOFT\nif(dither()>=vF)discard;\n#endif')},{side:T.DoubleSide})
   // плёнка износа умножает цвет дороги под собой; пока слой выключен, она не рисуется
-  const film=[0,1].map(()=>{const m=new T.ShaderMaterial({uniforms:{...uni,uSunDir:city.tint.uSunDir},transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.DstColorFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,
-    vertexShader:city.GLSL+WEAR_VERT+`uniform float uOn[9];void main(){vA=aa;vB=bb;vec4 q=modelMatrix*vec4(position,1.);vM=vec2(q.x,-q.z);vF=rise()*uOn[0];gl_Position=vF<.004?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*q;gl_Position.z-=1.2e-6*gl_Position.w;}`,fragmentShader:WEAR_FRAG});city.surface.films.push(m);return m})
+  const film=[0,1].map(()=>{const m=new T.ShaderMaterial({uniforms:{...uni,uSunDir:city.tint.uSunDir,...smogUni},transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.DstColorFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,
+    vertexShader:city.GLSL+WEAR_VERT+`uniform float uOn[9];varying vec3 vSm;void main(){vA=aa;vB=bb;vec4 q=modelMatrix*vec4(position,1.);vM=vec2(q.x,-q.z);vSm=q.xyz;vF=rise()*uOn[0];gl_Position=vF<.004?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*q;gl_Position.z-=1.2e-6*gl_Position.w;}`,fragmentShader:SMOG_GLSL+'varying vec3 vSm;\n'+WEAR_FRAG.replace(/\}\s*$/,'if(uSmog[0].x>0.){vec3 r=vSm-cameraPosition,t;float l=length(r);smogAt(cameraPosition,r/l,l,t);gl_FragColor.rgb=mix(vec3(1.),gl_FragColor.rgb,t);}}')});city.surface.films.push(m);return m})
   const bars=small.map(m=>{const b=m.clone();b.side=T.FrontSide;b.defines=m.defines;b.onBeforeCompile=m.onBeforeCompile;return b})
   const shadow=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});shadow.onBeforeCompile=s=>{Object.assign(s.uniforms,uni)
     s.vertexShader=city.GLSL+PART+s.vertexShader.replace('#include <begin_vertex>',SHOW).replace('#include <project_vertex>','#include <project_vertex>\nif(vF<.5||(part&32)!=0)gl_Position=vec4(2.,2.,2.,1.);')}

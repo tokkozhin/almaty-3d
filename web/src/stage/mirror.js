@@ -4,10 +4,11 @@
 import * as T from 'three'
 const blank=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);blank.needsUpdate=true
 // uMr: x — сила отражений кадра, y — облаков, z — домов из карты высот
-export const mirrorUni={uMr:{value:new T.Vector3()},uMrT:{value:blank},uMrM:{value:new T.Matrix4()},uSkyC:{value:blank}}
-export const MIRROR_GLSL=`uniform vec3 uMr;uniform sampler2D uMrT,uSkyC;uniform mat4 uMrM;
+export const mirrorUni={uMr:{value:new T.Vector3()},uMrT:{value:blank},uMrM:{value:new T.Matrix4()},uSkyC:{value:blank},uMrS:{value:new T.Vector4()}}
+export const MIRROR_GLSL=`uniform vec3 uMr;uniform sampler2D uMrT,uSkyC;uniform mat4 uMrM;uniform vec4 uMrS;   // uMrS: smog over the reflected sky — colour and thickness (smog.js)
+float veilAt(float y){return uMrS.w>0.?exp(-uMrS.w/max(y,.04)):1.;}
 // облака поверх неба c в направлении v; el — высота над горизонтом
-vec3 cloudAt(vec3 c,vec3 v,float el){if(uMr.y<=0.)return c;vec4 q=textureLod(uSkyC,vec2(atan(v.z,v.x)/6.2831853+.5,sqrt(el/1.5707963)),0.);return mix(c,c*q.a+q.rgb,uMr.y);}
+vec3 cloudAt(vec3 c,vec3 v,float el){if(uMr.y<=0.)return c;vec4 q=textureLod(uSkyC,vec2(atan(v.z,v.x)/6.2831853+.5,sqrt(el/1.5707963)),0.);float k=veilAt(v.y);vec3 g=uMrS.rgb*(1.-k);return mix(c,g+(c-g)*q.a+q.rgb*k,uMr.y);}
 // xyz — цвет того, что видно по лучу из точки p, w — насколько ему верить
 vec4 seenAt(vec3 p,vec3 N,vec3 R){
   if(uMr.x<=0.)return vec4(0.);float w0=(uMrM*vec4(p,1.)).w,t=max(2.5,w0*.004),pt=0.;p+=N*max(.4,w0*.0006);ivec2 S=textureSize(uMrT,0);
@@ -33,6 +34,6 @@ export function makeMirror(pass,draw){
       const a=w+1>>1,b=h+1>>1;if(!last||last.width!==a||last.height!==b){last?.dispose();last=new T.WebGLRenderTarget(a,b,{type:T.HalfFloatType,depthBuffer:false})}
       copy.uniforms.t.value=pic;copy.uniforms.tD.value=depth;copy.uniforms.I.value.copy(cam.projectionMatrixInverse);draw(copy,last);mirrorUni.uMrT.value=last.texture;mirrorUni.uMrM.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
     },
-    rest(){last?.dispose();last=null;mirrorUni.uMrT.value=mirrorUni.uSkyC.value=blank;mirrorUni.uMr.value.set(0,0,0)}
+    rest(){last?.dispose();last=null;mirrorUni.uMrT.value=mirrorUni.uSkyC.value=blank;mirrorUni.uMr.value.set(0,0,0);mirrorUni.uMrS.value.set(0,0,0,0)}
   }
 }

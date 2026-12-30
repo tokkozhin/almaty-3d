@@ -11,6 +11,8 @@ export const neutral=()=>({
   sky:{k:0,tex:null,sun:new Color(0,0,0),size:1,glow:.76,gain:1},                                               // своё небо: k — доля показа
   clouds:{cover:0,height:1.9,thick:1.3,size:1,soft:.4,stretch:.2,shift:0,shade:0,over:0,   // доля неба, низ и толщина слоя в км, размер, рыхлость, вытянутость, сдвиг, сила тени на земле, показ облаков под камерой
     c:new Color(1,1,1),amb:new Color(.5,.5,.5)},
+  smog:{density:0,top:1050,soft:20,ground:0,wave:0,patch:0,size:2500,shift:0,dim:1,depth:1,forward:.6,       // smog (smog.js): density 1/m, top above sea level and edge softness in metres, extra density near the ground, waves of the top (m), patchiness, patch size and shift (m), dimming of the sun, darkening at depth, forward scattering
+    amb:new Color(0,0,0),sun:new Color(0,0,0),glow:new Color(0,0,0)},                                          // colour lit by the sky, by the sun, and by the city at night
   haze:{density:0,height:1200,ring:Array.from({length:5},()=>new Color(1,1,1))},                                // плотность у земли, 1/м; ring — цвет у горизонта от солнца (0) до противоположной стороны (4)
   relief:{k:0,bright:1,sat:1,bump:1,fir:1,rock:1,cave:.5,snow:9000},   // подробная земля вне застройки (relief.js): доля, яркость, насыщенность, рельеф, кроны, камень, впадины, граница снега над морем, м
   snow:{k:0,on:0,cover:0,dry:0,ice:0,line:9000,trees:0,roofs:0,ski:0,pace:1,flood:1},          // снег (snow.js): покров, нижняя граница над морем в метрах, на кронах, на крышах; on — доля режима для воды: снег на льду, сухие русла, лёд; лыжники, их скорость и свет трасс (pistes.js)
@@ -27,6 +29,7 @@ export const neutral=()=>({
   auto:{k:0,key:.24},                   // автоэкспозиция: доля подстройки и средняя яркость, к которой тянется кадр
   grade:{warm:0,contrast:1,sat:1,vignette:0},
   shot:{k:0,n:64,sun:.5,dof:0,focus:1,size:3840,msaa:true},   // снимок (shot.js): сколько кадров сложить, радиус солнца в градусах, размытие, фокус в долях расстояния, размер файла; msaa — сглаживать ещё и каждый кадр отдельно
+  crawl:false,                           // something drifts slowly (smog): ten frames a second are enough
   alive:false                            // кадр меняется сам по себе: рисовать без остановки
 })
 export const mix=(a,b,k)=>a+(b-a)*k

@@ -45,7 +45,7 @@ export function makeRig(D){
     if(D.busy)throw new Error('Карта уже снимает');saved={theme:D.themeName,layers:LAYERS.map(l=>[l.id,l.visible]),photo:modes.get('photo').on}
     await modes.set('photo',true);if(samples)F.samples=samples;D.enter(px,F.detail,browser?[F.w,F.h]:null);ms=performance.now();hold(ms);on=true;last=-2
   }
-  function stop(){if(!on)return;on=false;cur=null;titles.clear();hold(null);drift.wind=drift.flow=null;gain.ev=0;modes.unpose();pace(1);life.pose(null);life.hire(null);if(!saved.photo)modes.set('photo',false);for(const [id,v] of saved.layers)if(LAYERS.find(l=>l.id===id).visible!==v)D.setLayer(id,v);D.fade(null);D.theme(saved.theme);city.uni.uGrow.value=1;D.leave()}
+  function stop(){if(!on)return;on=false;cur=null;titles.clear();hold(null);drift.wind=drift.flow=drift.smog=null;gain.ev=0;modes.unpose();pace(1);life.pose(null);life.hire(null);if(!saved.photo)modes.set('photo',false);for(const [id,v] of saved.layers)if(LAYERS.find(l=>l.id===id).visible!==v)D.setLayer(id,v);D.fade(null);D.theme(saved.theme);city.uni.uGrow.value=1;D.leave()}
   // всё состояние карты в момент t плана s, кроме самой картинки
   // live — показ в панели: over меняет отдельные параметры, still оставляет камеру на месте, солнце двигается не чаще 12 раз в секунду
   function pose(s,t,live=null){
@@ -54,7 +54,7 @@ export function makeRig(D){
     for(const l of LAYERS){const x=v['layer.'+l.id]??stock(l.id);if(l.visible!==x)D.setLayer(l.id,x)}
     D.fade(P);speed(s,t);life.pose(L,v.time)
     titles.pose(s.texts,t,v.whiteSky)
-    drift.wind=s.drift.wind(t);drift.flow=s.drift.flow(t);modes.pose('photo',clean(photo,own,defaults(photo)),Math.max(v.photo/100,v.bright?1e-3:0));gain.ev=v.bright;city.uni.uGrow.value=v.grow;D.theme(s.theme)
+    drift.wind=s.drift.wind(t);drift.flow=s.drift.flow(t);drift.smog=s.drift.smog(t);modes.pose('photo',clean(photo,own,defaults(photo)),Math.max(v.photo/100,v.bright?1e-3:0));gain.ev=v.bright;city.uni.uGrow.value=v.grow;D.theme(s.theme)
     if(!live?.still)D.camera(o.pos,o.look,D.fit(o.fov),v.roll);const [y,m,d]=F.date.split('-').map(Number),p={...D.sunPos(y,m,d,v.time)};
     if(v.sunAlt!=null)p.alt=v.sunAlt;if(v.sunAz!=null){const a=v.sunAz*Math.PI/180;p.az=((v.sunAz%360)+360)%360;p.E=Math.sin(a);p.N=Math.cos(a)}
     if(live){const n=performance.now(),far=!lit||Math.abs(lit.alt-p.alt)+Math.abs(lit.az-p.az)>1e-3;if(!far||live.play&&n-litAt<80)return o;litAt=n;lit=p}
@@ -70,7 +70,7 @@ export function makeRig(D){
     const s=F.shot(Math.min(F.frames-1,Math.max(0,Math.floor(t*F.fps+1e-6))))
     titles.pose(s.texts,t-s.from/F.fps,white)
   }
-  function rest(){cur=null;life.hire(null);titles.clear();lit=null;gain.ev=0;drift.wind=drift.flow=null;modes.unpose();pace(1);life.pose(null);D.fade(null);city.uni.uGrow.value=1}
+  function rest(){cur=null;life.hire(null);titles.clear();lit=null;gain.ev=0;drift.wind=drift.flow=drift.smog=null;modes.unpose();pace(1);life.pose(null);D.fade(null);city.uni.uGrow.value=1}
   // куда камера придёт через полторы секунды: клетки там готовятся заранее
   function ahead(s,t){const o=s.at(Math.min(s.sec,t+1.5)),d=len(sub(o.look,o.pos));return{x:o.look[0],y:o.look[1],mpp:2*d*Math.tan(o.fov*Math.PI/360)/D.filmHeight(),r:Math.max(500,Math.min(d*.8,d*Math.tan(o.fov*Math.PI/360)*3))}}
   // дождаться всего, что должно быть в кадре
@@ -111,7 +111,7 @@ export function makeRig(D){
   // приметы кадров a…b: всё, от чего зависит картинка. Совпали — кусок ролика можно не снимать заново
   function trace(a,b){
     const L=[F.fps,F.shutter,F.date,F.detail,F.memory],w=F.shutter/720/F.fps,D0=defaults(photo),own=v=>Object.entries(v).filter(([k,x])=>!(k.startsWith('photo.')&&x===D0[k.slice(6)]||k.startsWith('life.')&&x===LIFE0[k.slice(5)])).sort((p,q)=>p[0]<q[0]?-1:1)   // настройка со значением по умолчанию — всё равно что её нет
-    for(let i=a;i<b;i++){const s=F.shot(i),t=(i-s.from)/F.fps;if(i===a||s.from===i)if(hired(s).size)L.push(s.src,i-s.from);L.push(s.theme,s.texts,s.drift.wind(t),s.drift.flow(t));for(const d of [-w,0,w]){const {pos,look,fov,v}=s.at(Math.min(s.sec,Math.max(0,t+d)));L.push(pos,look,fov,own(v));}L.push(Object.values(s.at(t).part))}
+    for(let i=a;i<b;i++){const s=F.shot(i),t=(i-s.from)/F.fps;if(i===a||s.from===i)if(hired(s).size)L.push(s.src,i-s.from);L.push(s.theme,s.texts,s.drift.wind(t),s.drift.flow(t),s.drift.smog(t));for(const d of [-w,0,w]){const {pos,look,fov,v}=s.at(Math.min(s.sec,Math.max(0,t+d)));L.push(pos,look,fov,own(v));}L.push(Object.values(s.at(t).part))}
     return JSON.stringify(L)
   }
   // точки кадра как есть: строки снизу вверх, RGBA. Вызывать сразу после frame

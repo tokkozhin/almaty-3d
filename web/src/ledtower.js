@@ -1,6 +1,7 @@
 // Экран телебашни Кок-Тобе: 112 вертикальных нитей светодиодных модулей вокруг ствола от 44 до 160 м и пояса нижней чаши. Вечером по нему идёт «видео» —
 // холст 112 × 314 точек, один в один с диодами, который перерисовывается 24 раза в секунду. Прожекторы на площадках окрашивают верх, антенну и низ в цвет картинки.
 // Число нитей и шаг 368 мм — чертёж АЛ.2696.КМ; сюжеты — по ролику подрядчика, рисунок свой. Источники: districts/medeu/extra/kok_tobe.sources.json
+import {SMOG_GLSL,smogUni} from './stage/smog.js'
 import * as T from 'three'
 import {LIFE} from './life/draw.js'
 const W=112,H=314,PITCH=.368,LOW=44.6,X=6842,Y=3012,SEC=11,TAU=Math.PI*2
@@ -48,9 +49,9 @@ function show(g){
 }
 export function makeLed(city){
   const {gz,uni}=city,root=new T.Group();root.name='led';root.visible=false;let c,g,list,tex,frame=-1
-  const own={uTex:{value:null},uOn:{value:0},uFlood:{value:0},uTone:{value:new T.Color()},uReal:uni.uReal}
+  const own={uTex:{value:null},uOn:{value:0},uFlood:{value:0},uTone:{value:new T.Color()},uReal:uni.uReal,...smogUni}
   const mesh=(build,fragment)=>{const P=[],U=[],I=[];build((a,b,cc,d)=>{const s=P.length/3;for(const [p,u] of[a,b,cc,d]){P.push(...p);U.push(...u)}I.push(s,s+1,s+2,s,s+2,s+3)});const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setAttribute('aU',new T.Float32BufferAttribute(U,3));q.setIndex(I)
-    const m=new T.Mesh(q,new T.ShaderMaterial({uniforms:own,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,vertexShader:'attribute vec3 aU;varying vec3 vU,vW3;void main(){vU=aU;vec4 w=modelMatrix*vec4(position,1.);vW3=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`uniform sampler2D uTex;uniform float uOn,uFlood,uReal;uniform vec3 uTone;varying vec3 vU,vW3;void main(){${fragment}\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`}));m.layers.set(LIFE);m.renderOrder=6;m.matrixAutoUpdate=false;root.add(m);return m}
+    const m=new T.Mesh(q,new T.ShaderMaterial({uniforms:own,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,vertexShader:'attribute vec3 aU;varying vec3 vU,vW3;void main(){vU=aU;vec4 w=modelMatrix*vec4(position,1.);vW3=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:SMOG_GLSL+`uniform sampler2D uTex;uniform float uOn,uFlood,uReal;uniform vec3 uTone;varying vec3 vU,vW3;void main(){${fragment}\nif(uSmog[0].x>0.){vec3 r=vW3-cameraPosition,t;float l=length(r);smogAt(cameraPosition,r/l,l,t);gl_FragColor.rgb*=t;}\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`}));m.layers.set(LIFE);m.renderOrder=6;m.matrixAutoUpdate=false;root.add(m);return m}
   const ring=(quad,n,R0,z0,R1,z1,k)=>{const p=(r,i,z)=>[r*Math.cos(i*TAU/n),r*Math.sin(i*TAU/n),z];for(let i=0;i<n;i++)quad([p(R0,i,z0),[i/n,z0,k]],[p(R0,i+1,z0),[(i+1)/n,z0,k]],[p(R1,i+1,z1),[(i+1)/n,z1,k]],[p(R1,i,z1),[i/n,z1,k]])}
   // экран: вблизи отдельные диоды, между ними виден ствол; издали — сплошная картинка
   mesh(q=>{for(const [a,b] of[[45.4,126.1],[130.1,160.4]])ring(q,16,RS(a)+.32,a,RS(b)+.32,b,0);ring(q,12,13.72,173.05,13.72,174.65,1);ring(q,12,14.07,177.25,14.07,178.65,1)},`

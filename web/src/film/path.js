@@ -128,7 +128,7 @@ export function compile(film,{find,gz,photo=new Map(),layers=new Set(),life=new 
       }
       const move=motion(s.camera||{},s.sec,{find,gz}),wide=s.camera.zoom==='dolly'&&(()=>{const o=move(0);return far(o.pos,o.look)/T.lens(0)})()   // долли-зум: цель остаётся одного размера
       const frames=Math.round(s.sec*fps);at+=frames;const drift={}
-      for(const [k,f] of [['wind',T['photo.wind']],['flow',T['photo.wrun']||(()=>photo.get('wrun')?.def||0)]]){const A=[0];if(f)for(let i=1;i<=frames;i++)A.push(A[i-1]+f((i-.5)/fps)/fps);drift[k]=f?t=>{const q=clamp(t*fps,0,frames),i=Math.min(frames-1,Math.floor(q));return mix(A[i],A[i+1],q-i)}:()=>null}
+      for(const [k,f] of [['wind',T['photo.wind']],['smog',T['photo.smwind']],['flow',T['photo.wrun']||(()=>photo.get('wrun')?.def||0)]]){const A=[0];if(f)for(let i=1;i<=frames;i++)A.push(A[i-1]+f((i-.5)/fps)/fps);drift[k]=f?t=>{const q=clamp(t*fps,0,frames),i=Math.min(frames-1,Math.floor(q));return mix(A[i],A[i+1],q-i)}:()=>null}
       return{n,texts:s.texts||[],name:s.name||'план '+(n+1),sec:s.sec,from:end,frames,theme:s.theme||film.theme||'white',drift,src:JSON.stringify([s.camera,all]),layers:L,
         at(t){
           const o=move(cameraTime(s,t)),v={};for(const k in T)v[k]=T[k](t);if(wide)v.lens=clamp(far(o.pos,o.look)/wide,8,400)

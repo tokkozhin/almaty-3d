@@ -20,6 +20,10 @@ export function makePanel(root,modes,ctx){
       const box=E('div','mrows'),sw=g.on&&tog(g.title,v=>modes.tune(q.id,{[g.on]:v})),fold=g.items.length>0,h=E(fold?'button':'span','mfold',E('span','mgt',g.icon?ico(g.icon):null,g.title)),sec=E('div','mgr',E('div','mgh',g.on?mark(q.id+'.'+g.on,g.title):null,h,sw),box)
       if(fold){h.type='button';box.hidden=true;h.setAttribute('aria-expanded',false);h.onclick=()=>{box.hidden=!box.hidden;h.setAttribute('aria-expanded',!box.hidden)}}
       R.push(()=>{if(sw)sw.checked=q.v[g.on];sec.classList.toggle('off',!!g.on&&!q.v[g.on])})
+      if(g.presets){   // the group's own presets: they change only its sliders, the rest of the frame stays
+        const base=Object.fromEntries(g.items.map(i=>[i[0],i[5]])),row=E('div','mpre gpre');box.append(row)
+        for(const [n,p] of Object.entries(g.presets)){const w={...base,...p},b=B(n,()=>modes.tune(q.id,{...w,...(g.on?{[g.on]:true}:{})}));row.append(b);R.push(()=>b.setAttribute('aria-pressed',(!g.on||q.v[g.on])&&Object.keys(w).every(k=>q.v[k]===w[k])))}
+      }
       for(const [k,title,lo,hi,step,d,unit,hint] of g.items){
         const r=E('input','rng'),n=E('input','mnum0'),back=B('↺',()=>modes.tune(q.id,{[k]:d}),'mx'),l=E('div','msl',E('span','',mark(q.id+'.'+k,title),title,back),E('span','mval',n,unit||''),r)
         back.title='Вернуть '+d+(unit?' '+unit:'');back.setAttribute('aria-label',title+': вернуть по умолчанию');if(hint)l.title=hint

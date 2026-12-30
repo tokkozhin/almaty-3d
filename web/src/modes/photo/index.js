@@ -3,6 +3,7 @@ import {drift} from '../../time.js'
 import {Color} from 'three'
 import {mix} from '../../stage/env.js'
 import {makeAir,phaseM} from '../../stage/scatter.js'
+import {SMOG,applySmog} from './smog.js'
 const lum=c=>c[0]*.2126+c[1]*.7152+c[2]*.0722,ss=(x,a,b)=>{const q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q)}
 const NIGHT=[.00030,.00033,.00046]   // свет ночного неба и города: без него ночь была бы полностью чёрной
 export default{
@@ -84,6 +85,7 @@ export default{
       ['clight','Яркость',20,250,1,100,'%'],
       ['cshift','Сдвиг',0,200,.5,30,'км','Меняет рисунок неба'],
       ['wind','Ветер',0,100,1,0,'м/с','Облака движутся, кадр обновляется постоянно']]},
+    SMOG,
     {title:'Дымка',icon:'haze',on:'haze',items:[
       ['see','Видимость',3,200,1,120,'км'],
       ['hh','Высота слоя',100,4000,50,1200,'м'],
@@ -111,13 +113,14 @@ export default{
     'Прозрачно':{dust:.6,see:160,cover:18,blue:112,vig:6},
     'Марево':{dust:5,see:14,hh:700,cover:30,contrast:94,bloom:45},
     'Снег в горах':{snow:2300,sat:96,dust:1.2},
+    'Зимний смог':{smog:true,cover:12,dust:2,see:90,sat:94,contrast:102},
     'Пасмурно':{cover:86,cloudy:60,csize:170,cstretch:10,cheight:1.5,cthick:1.1,cshade:60,sun:14,fill:135,see:22,sat:86,dust:4,clight:190,gold:60}
   },
   actions:[
     {title:'Утро',run:c=>c.sunTo(9,'rise')},{title:'День',run:c=>c.sunTo(90,'noon')},{title:'Золотой час',run:c=>c.sunTo(5,'set')},{title:'Закат',run:c=>c.sunTo(1.2,'set')},{title:'Сумерки',run:c=>c.sunTo(-4,'set')},{title:'Ночь',run:c=>c.sunTo(-12,'set')},{title:'К солнцу',run:c=>c.faceSun()}
   ],
   make(){
-    let air=null,airKey='',sky=null,skyKey='',L=null;const t=new Color(),since={at:0,run:0},flow={at:0,run:0}
+    let air=null,airKey='',sky=null,skyKey='',L=null;const t=new Color(),since={at:0,run:0},blow={at:0,run:0},flow={at:0,run:0}
     const rgb=(a,q)=>t.setRGB(a[0]*q,a[1]*q,a[2]*q)
     // всё, что зависит только от солнца и воздуха, считается один раз и живёт до их смены
     function solve(v,alt){
@@ -156,6 +159,7 @@ export default{
         C.cover=v.cover/100*k;C.height=v.cheight;C.size=v.csize/100;C.soft=1-v.cloudy/100;C.stretch=v.cstretch/100;C.thick=v.cthick;C.shade=v.cshade/100*k;C.over=v.cover2/100;C.shift=v.cshift+since.run
         const z=q*v.clight/100;C.c.copy(rgb(warm(L.high),z*.30*v.sun/100));const y=lum(L.E);C.amb.copy(rgb(L.E.map(x=>mix(x,y,L.over*.7)),z*mix(.36,.62,ss(alt,4,30))))
       }
+      if(v.smog)applySmog(env,v,k,{q,E:L.E,s,night:1-ss(alt,-6,1),blow})
       if(v.haze){env.haze.density+=3.912/(v.see*1000)*k;env.haze.height=mix(env.haze.height,v.hh,k);sky.ring.forEach((c,i)=>env.haze.ring[i].lerp(rgb(c,q*b*v.hl/100),k))}
       if(v.mirr)Object.assign(env.mirror,{k,scene:v.mscr/100,clouds:v.mcld/100})
       if(v.skyl){env.skylight.k=mix(env.skylight.k,v.skyk/100,k);env.skylight.back=v.skyb/100}

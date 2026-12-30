@@ -4,6 +4,7 @@ import * as T from 'three'
 import {IN_SITE} from '../city.js'
 import {TINT} from '../streetlights.js'
 import {HOUSE} from '../nightlights.js'
+import {SMOG_GLSL,smogUni} from './smog.js'
 export const STRIDE=8
 const DIM='1.3'   // как быстро тускнеет лампа меньше точки экрана: 1 — город вдали сливается в пятно, 2 — почти гаснет
 const NEAR=.8,FAR=1.6,MAX=6000   // м/пиксель: до NEAR фонари освещают землю и стены в полную силу, после FAR видны только огоньки. Мерить метрами до камеры нельзя: при слабой перспективе она и вблизи стоит в километрах
@@ -27,9 +28,9 @@ export function makeLamps(scene){
   // Лампа меньше точки экрана тускнеет (DIM), поэтому сошедшиеся вдали огни не сливаются в пятно, а у горизонта, где огни стоят теснее, — ещё и по наклону взгляда
   const site={uZones:{value:0},uSite:{value:null}},size={value:1}
   const points=(data,far)=>{
-    const o=new T.Points(new T.BufferGeometry(),new T.ShaderMaterial({uniforms:{uK:uni.uK,uH:size,...site},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-      vertexShader:IN_SITE+data+`uniform float uH;varying vec3 vC;void main(){lamp();float q=siteAt(vec2(position.x,-position.z)).y;if(w<0.){w=-w;q=1.;}vC*=${far?'1.-q':'q'};
-        gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);float s=.62*w*projectionMatrix[1][1]*uH/gl_Position.w,l=min(1.,s/1.6);gl_PointSize=clamp(s,1.6,60.);vC*=pow(l,${DIM})*mix(clamp(normalize(cameraPosition-position).y*2.,.06,1.),1.,l);if(dot(vC,vC)<1e-9)gl_Position=vec4(2.,2.,2.,1.);}`,
+    const o=new T.Points(new T.BufferGeometry(),new T.ShaderMaterial({uniforms:{uK:uni.uK,uH:size,...site,...smogUni},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+      vertexShader:IN_SITE+SMOG_GLSL+data+`uniform float uH;varying vec3 vC;void main(){lamp();float q=siteAt(vec2(position.x,-position.z)).y;if(w<0.){w=-w;q=1.;}vC*=${far?'1.-q':'q'};
+        gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);float s=.62*w*projectionMatrix[1][1]*uH/gl_Position.w,l=min(1.,s/1.6);gl_PointSize=clamp(s,1.6,60.);vC*=pow(l,${DIM})*mix(clamp(normalize(cameraPosition-position).y*2.,.06,1.),1.,l);if(uSmog[0].x>0.){vec3 r=position-cameraPosition,t;float L=length(r);smogAt(cameraPosition,r/L,L,t);vC*=t;}if(dot(vC,vC)<1e-9)gl_Position=vec4(2.,2.,2.,1.);}`,
       fragmentShader:'varying vec3 vC;uniform float uK;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vC*min(uK,9.)*(1.-smoothstep(.35,1.,d)),1.);}'}))
     o.frustumCulled=false;o.visible=false;o.renderOrder=5;scene.add(o);return o
   }

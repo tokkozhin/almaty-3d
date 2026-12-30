@@ -3,6 +3,7 @@
 // Шум (128³) рисует видеокарта при первом включении, файлов нет. Высоты — в метрах от нуля карты, вдали слой загибается вместе с Землёй.
 import * as T from 'three'
 import {mirrorUni} from './mirror.js'
+import {SMOG_GLSL,smogUni} from './smog.js'
 export const SHADE=30000                  // сторона карты теней, м
 const NOISE=128,MAP=768
 // карта теней стоит в общих uniform тумана (stage.js). Они копируются на каждый материал, а текстура должна остаться одной
@@ -69,10 +70,12 @@ export function makeClouds(R,pass,draw){
   const shadeM=pass({tN,uC1,uC2,uSun:sun,uAt:{value:new T.Vector2()}},FIELD+`uniform vec3 uSun;uniform vec2 uAt;void main(){vec2 c=uAt+(uv0-.5)*${SHADE.toFixed(1)};float y=max(uSun.y,.06),tau=0.,dh=uC1.z/18.;
     for(int i=0;i<18;i++){float h=(float(i)+.5)*dh;tau+=dens(vec3(c.x+uSun.x/y*h,0.,c.y+uSun.z/y*h),h,.5)*dh/y;}gl_FragColor=vec4(vec3(.06+.94*exp(-tau*SIG*.55)),1.);}`)
   // мелкая картинка облаков на полном кадре: небо и дома не подмешиваются друг к другу через край
-  const joinM=pass({t:{value:null},tC:{value:null},tD:{value:null},px:{value:new T.Vector2()}},`uniform sampler2D t,tC,tD;uniform vec2 px;void main(){
+  const joinM=pass({t:{value:null},tC:{value:null},tD:{value:null},px:{value:new T.Vector2()},I:u.I,M:u.M,uEye:u.uEye,uC1,...smogUni},SMOG_GLSL+`uniform mat4 I,M;uniform vec3 uEye;uniform vec4 uC1;uniform sampler2D t,tC,tD;uniform vec2 px;void main(){
     vec4 c=texture2D(t,uv0);bool sky=textureLod(tD,uv0,0.).r>=1.;vec4 s=vec4(0.);float k=0.;vec2 g=uv0/px-.5,i=floor(g),f=g-i;
     for(int y=-1;y<3;y++)for(int x=-1;x<3;x++){vec2 o=vec2(x,y),a=(i+o+.5)*px,e=abs(o-f);float w=max(0.,2.-e.x)*max(0.,2.-e.y)*((textureLod(tD,a,0.).r>=1.)==sky?1.:1e-4);s+=texture2D(tC,a)*w;k+=w;}
-    s/=k;gl_FragColor=vec4(c.rgb*s.a+s.rgb,c.a);}`)
+    s/=k;
+    if(uSmog[0].x>0.&&uEye.y<uC1.y){vec4 q=I*vec4(uv0*2.-1.,0.,1.);vec3 v=normalize(mat3(M)*(q.xyz/q.w)),T,S=smogAt(uEye,v,min(v.y>1e-4?(uC1.y-uEye.y)/v.y:2e5,2e5),T);gl_FragColor=vec4(max(S+T*s.rgb+s.a*(c.rgb-S),0.),c.a);return;}   // clouds seen from inside or through the smog
+    gl_FragColor=vec4(c.rgb*s.a+s.rgb,c.a);}`)
   function bake(){
     noise=new T.WebGL3DRenderTarget(NOISE,NOISE,NOISE,{depthBuffer:false});const x=noise.texture;x.wrapS=x.wrapT=x.wrapR=T.RepeatWrapping;x.minFilter=x.magFilter=T.LinearFilter;x.generateMipmaps=false
     const m=pass({z:{value:0}},noiseF);for(let i=0;i<NOISE;i++){m.uniforms.z.value=(i+.5)/NOISE;draw(m,noise,i)}m.dispose();tN.value=x}

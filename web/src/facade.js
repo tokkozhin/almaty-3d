@@ -26,7 +26,7 @@ vec3 skyAt(vec3 v){
   float el=asin(clamp(v.y,0.,1.)),cg=dot(v,uSunDir);vec2 f=normalize(v.xz+1e-5),s=normalize(uSunDir.xz+1e-5);
   vec2 q=vec2(acos(clamp(dot(f,s),-1.,1.))/3.14159265,sqrt(el/1.5707963));q=(q*vec2(${W-1}.,${V-1}.)+.5)/vec2(${W}.,${V}.);
   float ph=.1193662*(1.-uSkyG*uSkyG)*(1.+cg*cg)/((2.+uSkyG*uSkyG)*pow(max(1.+uSkyG*uSkyG-2.*uSkyG*cg,1e-3),1.5));
-  return(textureLod(uSkyA,q,0.).rgb+textureLod(uSkyB,q,0.).rgb*min(ph,1.6))*uSkyGain;
+  return mix(uMrS.rgb,(textureLod(uSkyA,q,0.).rgb+textureLod(uSkyB,q,0.).rgb*min(ph,1.6))*uSkyGain,veilAt(v.y));
 }
 // то же с облаками — для гладких поверхностей: стекла и воды
 vec3 clearSky(vec3 v){return cloudAt(skyAt(v),v,asin(clamp(v.y,0.,1.)));}

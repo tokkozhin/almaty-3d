@@ -28,6 +28,13 @@ test('«Фотореализм»: описание и числа в порядк
   const q=photo.make();for(const alt of[-40,-8,-1,0,2,20,70]){const e=neutral();q.apply(e,d,1,{sun:()=>({alt,az:200})})
     for(const x of[e.sun.i,e.amb.i,e.side.i,e.haze.density,e.sky.gain,...e.sky.sun.toArray(),...e.clouds.c.toArray(),...e.haze.ring.flatMap(c=>c.toArray())])assert.ok(Number.isFinite(x)&&x>=0,alt+': '+x)}
   const e=neutral();q.apply(e,d,0,{sun:()=>({alt:20,az:200})});assert.equal(e.haze.density,0);assert.equal(e.sky.k,0);assert.equal(e.sun.i,0)})
+test('«Смог»: выключен по умолчанию, наборы группы меняют только её ползунки, числа в порядке',()=>{
+  const g=photo.params.find(g=>g.on==='smog'),own=new Set(g.items.map(i=>i[0])),d=defaults(photo),i=photo.params.indexOf(g);assert.equal(d.smog,false);assert.equal(photo.params[i-1].on,'clouds')
+  const at=(v,alt,k=1)=>{const e=neutral();photo.make().apply(e,{...d,...v},k,{sun:()=>({alt,az:200})});return e.smog};assert.equal(at({},20).density,0);assert.equal(at({smog:true},20,0).density,0)
+  for(const [n,p] of Object.entries(g.presets)){for(const k in p){assert.ok(own.has(k),n+': '+k);assert.equal(clean(photo,p)[k],p[k],n+': '+k)}
+    for(const alt of[-40,-5,0,3,30,70]){const s=at({smog:true,...p},alt);assert.ok(s.density>0);for(const x of[s.soft,...s.amb.toArray(),...s.sun.toArray(),...s.glow.toArray()])assert.ok(Number.isFinite(x)&&x>=0,n+' '+alt)}}
+  assert.ok(at({smog:true},-20).glow.r>0);assert.equal(at({smog:true},30).glow.r,0)
+  assert.ok(at({smog:true,smsoot:100},30).amb.g<at({smog:true,smsoot:0},30).amb.g/3)})
 test('небо: днём голубое, низкое солнце красное, ночь темнее дня',()=>{
   const a=makeAir(1,1),d=a.sky(50),s=a.sky(2),n=a.sky(-10);assert.ok(d.E[2]>d.E[0]);assert.ok(s.sun[0]>s.sun[2]*3);assert.ok(n.E[1]<d.E[1]/500);assert.ok(d.sun[1]>.7)
   console.log('E день',d.E,'закат',s.E,s.sun,'ночь',n.E,'горизонт',s.ring)})
