@@ -20,6 +20,9 @@ Interface icons are in `web/src/icons.js`; `data-i="name"` gives a button in `in
 
 The Layers panel is a tree "section → group → item" (`makeLayers` in `main.js`, drawing and shared toggles in `web/src/layers.js`). A new layer: an entry in `LAYERS`, an icon in `LI` and its id in the right `lay(...)` group. Building type groups are `KG`; a type not listed there appears as its own row. Filtering by type and height applies only to ordinary houses; detailed models have their own group.
 
+## Interface languages
+Russian, Kazakh and English. Russian is the source: code keeps Russian strings, and `web/src/i18n.js` replaces them on screen (DOM text and attributes by a `MutationObserver`; canvas text and input values call `t()`). A new string needs one line in both `i18n.en.js` and `i18n.kk.js` (`Russian|translation`), a string with numbers or names inside needs a pattern there. Names from the data with no line (buildings, streets) go through `i18n.names.js`: generic words are translated, English also transliterates. The language is `?lang=`, then the choice saved by the `#lang` switch, then the browser languages; changing it reloads the page. `film.mjs` renders in Russian.
+
 ## Camera and controls
 Everything is in `web/src/main.js`. Trackpad: drag to pan, two fingers to rotate and tilt, pinch to zoom. A switch in the View tab (`pad2`, remembered in `localStorage`) gives two fingers panning; Alt swaps the roles for the duration of a gesture. The mouse wheel zooms: `notched` tells it from a trackpad. Gesture rotation and tilt go around the point under the cursor (`pivot`, `orbit`), which stays at the same place on screen; if the cursor is over the sky or something very far, around the view centre. `anchor` keeps the look-at point on the terrain, so the compass, sliders and mouse rotate around the ground in the centre. The compass can be dragged both ways; Shift with arrows rotates.
 
