@@ -43,9 +43,6 @@ export default{
       ['nhouse','Свет у зданий',0,300,1,100,'%','Торговые центры, магазины, входы и подъезды'],
       ['nsize','Радиус света',40,200,1,100,'%'],
       ['nsign','Вывески и подсветка',0,300,1,100,'%','Вывески, витрины и световые линии на домах']]},
-    {title:'Покрытия (пилот у Esentai)',icon:'area',on:'ground',items:[
-      ['pseam','Швы плит',0,200,1,100,'%'],
-      ['pvary','Зерно и разнобой',0,250,1,100,'%','Плиты, асфальт, трава']]},
     {title:'Листва вблизи',icon:'green',on:'leaves',items:[
       ['ldens','Густота',40,160,1,100,'%','Меньше — больше просветов в кронах'],
       ['lvary','Разнобой оттенков',0,200,1,100,'%','Деревья и ветви отличаются друг от друга'],
@@ -149,7 +146,7 @@ export default{
         if(drift.flow!=null)flow.run=drift.flow/100;else if(v.wrun>0){const n=performance.now()/1000;flow.run+=Math.min(.1,n-flow.at)*v.wrun/100;flow.at=n;env.water.run=true}
         Object.assign(env.water,{k,ripple:v.wrip/100,mirror:v.wmir/100,glint:v.wsun/100,deep:v.wdeep/100,foam:v.wfoam/100,time:flow.run})
       }
-      if(v.ground)Object.assign(env.ground,{k,seams:v.pseam/100,vary:v.pvary/100})
+      Object.assign(env.ground,{k,seams:1,vary:1})
       if(v.leaves)Object.assign(env.foliage,{k,dense:v.ldens/100,vary:v.lvary/100,glow:v.lglow/100,deep:v.ldeep/100,sat:v.lsat/100})
       if(v.relief)Object.assign(env.relief,{k,bright:v.mbright/100,sat:v.msat/100,bump:v.mbump/100,fir:v.mfir/100,rock:v.mrock/100,cave:v.mcave/100,snow:v.snow})
       // небо
