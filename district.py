@@ -90,6 +90,7 @@ def models(want):
         for f in glob.glob(o+'/*.gzbin'):
             if os.path.basename(f)[:-6] not in keep:os.remove(f)
         for s in sorted(src):print(f'{d}/{s}:',*[f'{r[1]} {len(r[4])//3} треуг. {r[4][:,2].max():.1f} м;' for r in src[s]] if want else [len(src[s]),'моделей'])
+    meshkit.far_copies()
 def find(id,w=''):
     from shapely.geometry import Polygon
     M=cellmap() if id in D else None

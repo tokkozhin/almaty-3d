@@ -85,6 +85,8 @@ The measure of everything is metres per pixel (m/px). It decides what to draw:
 
 A new kind of detail (windows, fences, lamps) is one entry in the `DETAIL` table in `city.js`: `at` (needed up to what m/px), `job` (what to compute in the background), `make` (the mesh), `vis` (when to show). Make identical objects instances, like the private-house boxes (`boxes` in `city.js`).
 
+**Far copies of the models** (`web/far.mjs` → `web/public/far/`). Below 25 CSS pixels (`FAR` in `web/src/landmarks.js`) a detailed model is replaced by a simplified copy, dot by dot; films and stills always take the full models. The script draws the model and each candidate from six sides at the size of the switch and keeps the lightest copy that still looks the same (`LIMIT`); if there is none, the model stays as it is. `district.py models` updates the copies of changed models, `node web/far.mjs --force` recomputes all (under a minute). The gain is mostly in motion over the whole city: without copies the models in view did not fit into the memory limit (`MAX`) and were loaded again and again. On a standing camera it is only 1–2 ms.
+
 **What stands behind houses is not drawn** (`web/src/cull.js`). The worker gives every mesh of the ordinary map, every cell and every model a coarse shape: a grid of columns (`web/src/hull.js`). After the city is drawn, the GPU counts visible pixels of these columns against its depth; two empty answers in a row and the mesh is skipped. Answers come a few frames late, so any doubt means "draw it": columns are widened by the way the camera can travel meanwhile, an answer is void after a longer way, and a mesh that crossed the frame edge is drawn again after every turn. In fast movement (`FAST`) nothing is hidden: there the wide columns cost more than they save, so the gain is for a standing or slowly moving camera near the ground. A hidden mesh still casts a shadow. Stills, films and 2D are drawn whole. Water behind houses does not keep the map redrawing. A new kind of mesh: `city.cull?.add([mesh], hull)`; a hull smaller than its geometry makes things vanish. `city.cull.on` turns the check off for one frame only, `city.cull.stats()` shows how much is hidden. Trees and the terrain are not checked.
 
 Check the load with `city.stats()` in the console: frame time, draw calls, triangles, queue. Aim for up to 3 million triangles and 500 calls per frame.
@@ -123,6 +125,7 @@ city.find('Розыбакиева 247'); city.route({x,y,label}, {x,y,label}, 'f
 | Object store | `web/src/store.js` |
 | Tiles, themes, what to show | `web/src/city.js` |
 | Smooth appearance | `web/src/fade.js` |
+| Far copies of the models | `web/far.mjs`, `web/src/landmarks.js`, check `node --test web/far.test.mjs` |
 | Skipping what is behind houses | `web/src/cull.js`, shapes `web/src/hull.js`, check `node --test web/hull.test.mjs` |
 | Ground | `web/src/land.js`, data from `terrain.py` |
 | Tile cutting | `web/src/tile.js` (background: `worker.js`), check `node web/tile.bench.mjs` |

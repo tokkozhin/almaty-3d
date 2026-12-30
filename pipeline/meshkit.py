@@ -102,6 +102,10 @@ def build(f):   # один исходник в отдельном процесс
     RES.clear()
     with contextlib.redirect_stdout(io.StringIO()):runpy.run_path(f)
     return list(RES)
+def far_copies():
+    """simplified copies for a distant view, only for models whose file changed (web/far.mjs)"""
+    import subprocess
+    subprocess.run(['node','web/far.mjs'],check=True)
 def write(folder='web/public/detail',index='index.json',fresh=False):
     """каждый объект — свой файл; в общем списке строка обновляется по id, остальные не трогаются"""
     import os
