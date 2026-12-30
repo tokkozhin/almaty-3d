@@ -55,7 +55,8 @@ export function makeStage(R,scene){
   const draw=(m,to,layer=0)=>{quad.material=m;R.setRenderTarget(to,layer);R.render(flat,cam2)}
   const clouds=makeClouds(R,pass,draw),mirror=makeMirror(pass,draw);let cloudy=false
   const P={value:new T.Matrix4()},I={value:new T.Matrix4()},px={value:new T.Vector2()}
-  const VIEW='uniform sampler2D tD;uniform mat4 I;vec3 at(vec2 u){vec4 p=I*vec4(vec3(u,textureLod(tD,u,0.).r)*2.-1.,1.);return p.xyz/p.w;}\n'
+  // the place is taken at the centre of the depth texel: half-size passes sample exactly between texels, and depth of one with the place of another drew stripes on flat roofs
+  const VIEW='uniform sampler2D tD;uniform mat4 I;vec3 at(vec2 u){vec2 z=vec2(textureSize(tD,0));u=(clamp(floor(u*z),vec2(0.),z-1.)+.5)/z;vec4 p=I*vec4(vec3(u,textureLod(tD,u,0.).r)*2.-1.,1.);return p.xyz/p.w;}\n'
   const aoM=pass({tD:{value:null},P,I,px,uR:{value:8}},VIEW+`uniform mat4 P;uniform vec2 px;uniform float uR;
     void main(){
       if(textureLod(tD,uv0,0.).r>=1.){gl_FragColor=vec4(1.,1e6,0.,1.);return;}
@@ -97,10 +98,10 @@ export function makeStage(R,scene){
   const meterM=pass({t:{value:null},tD:{value:null}},`uniform sampler2D t,tD;void main(){vec2 s=vec2(0.);for(int i=0;i<4;i++){vec2 u=uv0+(vec2(float(i&1),float(i>>1))-.5)/128.;vec3 c=texture2D(t,u).rgb;float l=dot(c,vec3(.2126,.7152,.0722));if(!(l<1e4&&l>=0.))continue;
     vec2 e=u-.5;float w=(textureLod(tD,u,0.).r>=1.?.2:1.)*(1.-dot(e,e));s+=vec2(log2(clamp(l,.004,8.))*w,w);}gl_FragColor=vec4(s*.25,0.,1.);}`)
   let eye=null
-  function fit(smooth=true){
+  function fit(smooth=true,k=1){   // k: share of the canvas size
     // на плотном экране точки вдвое мельче: сглаживания ×2 хватает, а кадр заметно дешевле. Когда кадры складываются (shot.js), края гладкие и без него
-    const n=!smooth?0:R.getPixelRatio()>=1.75?2:4;if(main&&main.samples!==n){main.samples=n;main.dispose()}
-    const s=R.getDrawingBufferSize(new T.Vector2());if(s.x===w&&s.y===h)return;w=s.x;h=s.y;for(const t of[main,ao1,ao2,lit,...chain])t?.dispose()
+    const n=!smooth?0:R.getPixelRatio()>=1.75&&k>.6?2:4;if(main&&main.samples!==n){main.samples=n;main.dispose()}
+    const s=R.getDrawingBufferSize(new T.Vector2()).multiplyScalar(k).round();if(s.x===w&&s.y===h)return;w=s.x;h=s.y;for(const t of[main,ao1,ao2,lit,...chain])t?.dispose()
     main=half(w,h,{samples:n,depthBuffer:true,depthTexture:new T.DepthTexture(w,h,T.UnsignedIntType)})
     const a=w+1>>1,b=h+1>>1;ao1=half(a,b);ao2=half(a,b);lit=half(a,b);px.value.set(1/a,1/b);chain=Array.from({length:LEVELS},(_,i)=>half(Math.max(1,w>>i+2),Math.max(1,h>>i+2)))
   }
@@ -114,13 +115,13 @@ export function makeStage(R,scene){
     // при почти параллельной проекции камера стоит в десятках километров: путь по воздуху считается от места, а не от неё
     const u=Math.hypot(o.solar.x,o.solar.z)||1;AIR.set([H.density,1/H.height,o.start,o.base,o.solar.x/u,0,o.solar.z/u,0]);H.ring.forEach((c,i)=>AIR.set([c.r,c.g,c.b,1],8+i*4))
   }
-  return{
+  const api={scale:1,   // less than 1 while the camera moves and frames fall behind (main.js)
     sky:su,put,lamps,get depth(){return main?.depthTexture},   // небо нужно и стеклу домов (facade.js)
     // собрать программы заранее, чтобы первое включение не дало рывка
     async warm(cam){fit();const v=dome.visible;dome.visible=true;R.setRenderTarget(main);const p=R.compileAsync(scene,cam);R.setRenderTarget(null);dome.visible=v;await p},
     // body — чем нарисовать саму сцену: по умолчанию вся карта (life/plate.js рисует готовую картинку и движущееся)
     render(cam,env,to=null,seed=0,body=null){
-      fit(!to||env.shot.msaa);const lamp=env.lamps.k>0;lamps.show(lamp,h);if(lamp){lamps.before(cam,h/R.getPixelRatio(),env.lamps.size,env.lamps.house);lamps.power(env.lamps.k)}R.setRenderTarget(main);body?body():R.render(scene,cam)
+      const k=to?1:api.scale;fit(!to||env.shot.msaa,k);const lamp=env.lamps.k>0;lamps.show(lamp,h);if(lamp){lamps.before(cam,h/R.getPixelRatio()/k,env.lamps.size,env.lamps.house);lamps.power(env.lamps.k)}R.setRenderTarget(main);body?body():R.render(scene,cam)
       if(lamp){const au=R.shadowMap.needsUpdate;R.shadowMap.needsUpdate=false;lamps.draw(R,cam,main.depthTexture,cam.projectionMatrixInverse,lit,env.lamps.k,env.lamps.size);R.shadowMap.needsUpdate=au}
       const seen=env.ao.k>0;if(seen){P.value.copy(cam.projectionMatrix);I.value.copy(cam.projectionMatrixInverse);aoM.uniforms.tD.value=main.depthTexture;aoM.uniforms.uR.value=env.ao.r;const au=R.shadowMap.needsUpdate;R.shadowMap.needsUpdate=false;draw(aoM,ao1);aoB.uniforms.t.value=ao1.texture;draw(aoB,ao2);R.shadowMap.needsUpdate=au}
       const pic=cloudy?clouds.render(cam,main,w,h,env.haze.density,seed):main
@@ -135,4 +136,5 @@ export function makeStage(R,scene){
     // режимы выключены: убрать небо, выключить дымку, отдать память видеокарты
     rest(){dome.visible=false;lamps.show(false);AIR.fill(0);clouds.rest();mirror.rest();cloudy=false;for(const t of[main,ao1,ao2,lit,...chain])t?.dispose();main?.depthTexture?.dispose();eye?.dispose();w=h=0;eye=main=ao1=ao2=lit=null;chain=[]}
   }
+  return api
 }

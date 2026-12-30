@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {cells as grid,bytes,CELL as S,MASK} from './cells.js'
 import {D,clock,ease} from './fade.js'
+import {still} from './still.js'
 import {SNOW_HEAD,SNOW_PART} from './snow.js'
 import {WEAR_VERT,WEAR_FRAG,PAINT_HEAD,PAINT_COLOR} from './wear.js'
 import {FACADE_FRAG,FACADE_COLOR,facadeFrag} from './facade.js'
@@ -18,7 +19,7 @@ export function cellmap(city,store){
   const mask=new T.DataTexture(new Uint8Array(MASK.w*MASK.h*2),MASK.w,MASK.h,T.RGFormat);mask.unpackAlignment=1;mask.needsUpdate=true;city.uni.uSite.value=mask
   const wet=new T.DataArrayTexture(new Uint8Array(W*W*LAYERS),W,W,LAYERS),free=Array.from({length:LAYERS},(_,i)=>i)
   wet.format=T.RedFormat;wet.minFilter=wet.magFilter=T.LinearFilter;wet.unpackAlignment=1;wet.needsUpdate=true;city.tint.uWet.value=wet
-  const root=new T.Group();root.name='Клетки';city.world.add(root)
+  const root=new T.Group();root.name='Клетки';city.world.add(still(root))
   // ---- материалы общие на все клетки, у каждого пара: обычный и на время растворения
   const on=new Array(9).fill(1),uni={...city.uni,uOn:{value:on},uLeaf:{value:city.leaf},uWr:city.surface.wear,uRoad:{value:city.tint.uPal.value[7]}}
   const pair=(make,o={})=>[0,1].map(soft=>{const m=new T.MeshLambertMaterial(o);if(soft)m.defines={SOFT:1};m.onBeforeCompile=make;return m})
@@ -187,7 +188,7 @@ if(vF<.004)gl_Position=vec4(2.,2.,2.,1.);`)
         if(!c.step&&(c.hold=!claim(c)))continue
         c.st=WARM;busy=true
         while(left>0&&c.step<STEPS.length){const n=STEPS[c.step++](c,c.data);c.bytes+=n;mem+=n;left-=n}
-        if(c.step===STEPS.length){c.step++;average+=(c.bytes-average)*.05;c.swap=c.data.swap;c.panes=c.data.panes;c.data=null;warm.push(c)}
+        if(c.step===STEPS.length){c.step++;average+=(c.bytes-average)*.05;city.cull?.add(Object.values(c.parts),c.data.hull);c.swap=c.data.swap;c.panes=c.data.panes;c.data=null;warm.push(c)}
       }
     }
     for(const c of glazing)if(!c.on||c.st!==READY)glazing.delete(c);else if(city.fader.shown(c.parts.walls)===1){glazing.delete(c);fine(c)}
@@ -236,7 +237,7 @@ if(vF<.004)gl_Position=vec4(2.,2.,2.,1.);`)
     update,frame,
     // после остановки камеры: достроить то, что ещё не готово; pending — сколько таких клеток в кадре
     get busy(){return inwork>0||queue.length>0||[...live].some(c=>c.st!==READY)||this.pending>0},
-    get running(){return [...live].some(c=>c.on&&c.see&&c.run&&c.st===READY)},   // в кадре есть движущаяся вода
+    get running(){return [...live].some(c=>c.on&&c.see&&c.run&&c.st===READY&&!city.cull?.hidden(c.parts.earth))},   // в кадре есть движущаяся вода
     get pending(){return cells.filter(c=>c.see&&c.m<NEAR&&c.score<1e9&&c.st!==READY).length},
     // дом изменился: его клетка строится заново
     refresh(f){const o=store.get(f);if(o)for(const c of [...live])if(Math.abs(c.x-o.x)<S&&Math.abs(c.y-o.y)<S)drop(c)},

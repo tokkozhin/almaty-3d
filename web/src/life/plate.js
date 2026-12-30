@@ -8,8 +8,8 @@ export function makePlate(R,scene,cam){
   quad.frustumCulled=false;const flat=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);flat.add(quad)
   const free=()=>{A?.depthTexture.dispose();A?.dispose();A=null;ok=false}
   function keep(hdr){   // город без движущегося
-    const s=R.getDrawingBufferSize(new T.Vector2()),k=[s.x,s.y,hdr].join();if(k!==kind||!A){free();kind=k;A=new T.WebGLRenderTarget(s.x,s.y,{samples:R.getPixelRatio()>=1.75?2:4,type:hdr?T.HalfFloatType:T.UnsignedByteType,colorSpace:hdr?T.NoColorSpace:T.SRGBColorSpace,minFilter:T.NearestFilter,magFilter:T.NearestFilter,depthTexture:new T.DepthTexture(s.x,s.y,T.UnsignedIntType)})}
-    const to=R.getRenderTarget();cam.layers.disable(LIFE);R.setRenderTarget(A);R.render(scene,cam);cam.layers.enable(LIFE);R.setRenderTarget(to);ok=true
+    const to=R.getRenderTarget(),s=to?new T.Vector2(to.width,to.height):R.getDrawingBufferSize(new T.Vector2()),k=[s.x,s.y,hdr].join();if(k!==kind||!A){free();kind=k;A=new T.WebGLRenderTarget(s.x,s.y,{samples:R.getPixelRatio()>=1.75?2:4,type:hdr?T.HalfFloatType:T.UnsignedByteType,colorSpace:hdr?T.NoColorSpace:T.SRGBColorSpace,minFilter:T.NearestFilter,magFilter:T.NearestFilter,depthTexture:new T.DepthTexture(s.x,s.y,T.UnsignedIntType)})}
+    cam.layers.disable(LIFE);R.setRenderTarget(A);R.render(scene,cam);cam.layers.enable(LIFE);R.setRenderTarget(to);ok=true
   }
   return{
     drop(){ok=false},free,get ready(){return ok},

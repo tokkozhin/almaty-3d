@@ -3,6 +3,7 @@ import {districts,view as place} from './cells.js';
 import {makeAtmosphere} from './atmosphere.js';import {makeStage} from './stage/stage.js';import {makeShot} from './stage/shot.js';import {neutral} from './stage/env.js';import {makeModes} from './modes/registry.js';import {makePanel} from './modes/panel.js';
 import {makeLife,sliders,FLAGS} from './life/index.js';
 import {makeParts} from './parts.js';import {makeRig} from './film/rig.js';import {makeStudio} from './film/studio.js';
+import {makeCull} from './cull.js';import {still} from './still.js';
 import './style.css';
 import * as THREE from 'three';
 import {MapControls} from 'three/addons/controls/MapControls.js';
@@ -13,9 +14,9 @@ const cum=a=>{for(let i=1;i<a.length;i++)a[i]+=a[i-1];return a};for(const k of['
 const store=new FeatureStore(db,overrides);
 // ---- сцена
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;document.body.prepend(R.domElement);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(2,1,1,1e6),city=buildCity({land,pack,store,mobile,looks:makeLooks(looksData,pack.H,pack.un16,store)}),{gz}=city;scene.add(city.world);const FB=city.box,onMap=city.inside;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(2,1,1,1e6),city=buildCity({land,pack,store,mobile,looks:makeLooks(looksData,pack.H,pack.un16,store)}),{gz}=city;scene.add(city.world);still(scene);still(city.world);for(const g of Object.values(city.groups))still(g);const FB=city.box,onMap=city.inside;
 const borders=makeBorders({adm:db.adm,gz,world:city.world,tint:city.tint});const motion=makeMotion({data:motionData,tint:city.tint});const nearTop=(x,y)=>{let h=0;const b=db.b;for(let i=0;i<store.n;i++)if(Math.abs(b.x[i]-x)<110&&Math.abs(b.y[i]-y)<110&&b.h[i]>h&&!store.hidden.has(i))h=b.h[i];return h/10};const r3=makeRoute3D({world:city.world,gz,nearTop});const metro=makeMetro({gz});
-const hemi=new THREE.HemisphereLight(0xffffff,0xc4c6c9,1.1),sun=new THREE.DirectionalLight(0xffffff,2.2);scene.add(hemi,sun,sun.target);const fill=new THREE.DirectionalLight(0xffffff,0);scene.add(fill,fill.target);const air=makeAtmosphere(scene);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?2048:4096);
+const hemi=new THREE.HemisphereLight(0xffffff,0xc4c6c9,1.1),sun=new THREE.DirectionalLight(0xffffff,2.2);scene.add(hemi,sun,sun.target);const fill=new THREE.DirectionalLight(0xffffff,0);scene.add(fill,fill.target);const cull=city.cull=makeCull({R,scene,cam,world:city.world,gz});const air=makeAtmosphere(scene);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?2048:4096);
 const el=R.domElement,ctl=new MapControls(cam,el);Object.assign(ctl,{enableDamping:true,dampingFactor:.12,zoomToCursor:true,maxPolarAngle:1.54,minPolarAngle:0,screenSpacePanning:false});
 let dirty=2,busy=0,shT=0,theme='white',flat=false;const kick=(n=2)=>{dirty=Math.max(dirty,n)};store.on(()=>kick());
 // ---- камера и жесты
@@ -102,7 +103,7 @@ async function takeShot(){
     if(gl.drawingBufferWidth!==R.domElement.width||gl.drawingBufferHeight!==R.domElement.height)throw new Error('Видеокарта не даёт такой размер, выберите меньше');
     for(let i=0;i<env.shot.n;i++){q.textContent='Снимок: '+Math.round(i/env.shot.n*100)+'% · Esc — отмена';await tick();if(stop||innerWidth!==W||innerHeight!==H)return null;develop()}
     const b=await new Promise(r=>R.domElement.toBlob(r,'image/png'));if(!b)throw new Error('Не хватило памяти, выберите размер меньше');return b
-  }finally{removeEventListener('keydown',key,true);q.remove();shot.drop();R.setPixelRatio(cur);shooting=false;renew()}
+  }finally{removeEventListener('keydown',key,true);q.remove();shot.drop();crisp();shooting=false;renew()}
 }
 async function saveShot(){
   let b;try{b=await takeShot()}catch(e){alert(e.message);return}if(!b)return
@@ -118,7 +119,8 @@ function scenery(force=false){
   const k=env.sky.k;scene.fog=air.fog;air.fog.far/=Math.max(1-k,1e-6);const a=Math.max(sunNow.alt,-12)*Math.PI/180,z=sunNow.az*Math.PI/180;
   const o={solar:V.set(Math.sin(z)*Math.cos(a),Math.sin(a),-Math.cos(z)*Math.cos(a)),start:dist()*(1-THREE.MathUtils.smoothstep(lens,4,16)),base:0,at:ctl.target,box:city.tint.uBox.value,far:dist()};stage.put(env,o);city.facade.set(env,stage.sky,o.solar);return env}
 let streams=false,drawn=0;   // в кадре течёт вода: карта рисуется дальше, но не чаще 30 раз в секунду
-function draw(){life.plate.drop();const env=scenery();life.paint(SD,sunNow.alt);streams=false;if(!env)return R.render(scene,cam);stage.render(cam,env);if(env.alive&&!(env.shot.k>0))kick();streams=env.water.run&&!(env.shot.k>0)&&env.snow.on*Math.min(env.snow.dry,env.snow.ice)<.99&&(pilot.running||city.running(mpp()));drawn=performance.now()}   // для снимка облака и вода замирают
+function draw(){life.plate.drop();const env=scenery();cull.on=!shooting&&!flat&&!director&&!(env?.shot.k>0);   // stills and films wait for every detail anyway: they are drawn whole
+  life.paint(SD,sunNow.alt);streams=false;if(!env)return R.render(scene,cam);stage.render(cam,env);if(env.alive&&!(env.shot.k>0))kick();streams=env.water.run&&!(env.shot.k>0)&&env.snow.on*Math.min(env.snow.dry,env.snow.ice)<.99&&(pilot.running||city.running(mpp()));drawn=performance.now()}   // для снимка облака и вода замирают
 // камера стоит, а машины и люди едут: город — готовая картинка, рисуются только они (life/plate.js)
 function drawLife(){life.paint(SD,sunNow.alt);const env=shotEnv;if(env)stage.render(cam,env,null,0,()=>life.plate.show(true));else{R.setRenderTarget(null);life.plate.show(false)}}
 function light(){sun.intensity=flat?0:sun.userData.i;sun.castShadow=!flat&&sun.userData.i>0;fill.intensity=flat?0:fill.userData.i;hemi.intensity=flat?3.1:hemi.userData.i;hemi.groundColor.set(flat?0xffffff:0xc4c6c9)}
@@ -152,21 +154,25 @@ scene.background=new THREE.Color(0xffffff);
 const LO=Math.min(FB[0],FB[1]),HI=Math.max(FB[2],FB[3]),m4=new THREE.Matrix4(),olay=makeOverlay({canvas:$('ov'),db,districts:borders.items,gz,store,view:(vw=innerWidth,vh=innerHeight)=>{cam.updateMatrixWorld();m4.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);const e=m4.elements,W=vw/2,Q=vh/2,P=(x,y,z)=>{const w=e[3]*x+e[7]*z-e[11]*y+e[15];return w<=0?[-9999,-9999]:[((e[0]*x+e[4]*z-e[8]*y+e[12])/w+1)*W,(1-(e[1]*x+e[5]*z-e[9]*y+e[13])/w)*Q]},c=[[0,0],[innerWidth,0],[0,innerHeight],[innerWidth,innerHeight]].map(p=>ground(...p)),X=c.map(p=>p.x),Y=c.map(p=>-p.z),q=lens>8?mpp()*1500:1e9,t=ctl.target,a=(v,o)=>Math.max(LO,o-q,v-60),b=(v,o)=>Math.min(HI,o+q,v+60);return{P,mp:mpp(),flat,theme,metro:metro.labels(),houses:layer('buildings').visible&&!(layer('metro').visible&&layer('metroDim').visible),box:[a(Math.min(...X),t.x),a(Math.min(...Y),-t.z),b(Math.max(...X),t.x),b(Math.max(...Y),-t.z)]}}});
 ov=olay;parts.push();
 let pr=Math.min(devicePixelRatio,2),cur=pr;
-function size(){const w=innerWidth,h=innerHeight;cam.aspect=w/h;S=Math.max(3750,5200/cam.aspect);R.setPixelRatio(cur);R.setSize(w,h);ov.size();setView(view.az,view.el);inset();kick()}
+// sharpness of the picture. With modes on the city is drawn into a texture anyway: only that shrinks, the canvas keeps its size
+function crisp(){const k=staged?pr:cur;stage.scale=staged?cur/pr:1;if(R.getPixelRatio()!==k)R.setPixelRatio(k)}
+function size(){const w=innerWidth,h=innerHeight;cam.aspect=w/h;S=Math.max(3750,5200/cam.aspect);crisp();R.setSize(w,h);ov.size();setView(view.az,view.el);inset();kick()}
 $('panel').hidden=true;size();if(!mobile&&mpp()>1.3){zm=clampZ(zm*mpp()/1.3);optics()}setTheme('white');   // карта открывается там, где город уже подробный
 ctl.target.set(20,gz(20,0),0);setView(DEF.az,DEF.el);{const n=almatyNow();$('date').value=n.d;$('time').value=780}applySun();addEventListener('resize',()=>{if(shooting)return;size();fitShadow()});
 ctl.addEventListener('change',()=>{const v=readView(),z=S/(cam.position.distanceTo(ctl.target)*Math.tan(lens*Math.PI/360));if(Math.abs(z/zm-1)>.002){zm=clampZ(z);optics()}if(Math.abs(v.az-view.az)>.05||Math.abs(v.el-view.el)>.05){view=v;showView()}touch()});ctl.addEventListener('start',()=>{goal=look=null});
-// Качество под нагрузку: если кадры не успевают, сначала раньше растворяется мелочь (bias), и только потом снижается чёткость. В покое всё возвращается
+// Quality under load, while the camera moves. With modes on, sharpness drops by a quarter first (hard to see in motion), then small things dissolve earlier (bias);
+// without modes it is the other way round: there sharpness means resizing the canvas, and that is a jolt. The last resort is a coarser picture still. At rest everything returns
+const soft=()=>Math.max(1,pr*.75);
 let last=0,resAt=0,inkMv=false,lifeAt=0;R.setAnimationLoop(t=>{if(shooting){last=t;return}if(director&&goal)studio.release();if(director)director();else{step();ctl.update();settle()}const now=performance.now(),idle=now-busy,mv=idle<140,dt=t-last,b0=bias;last=t;
-  if(mv){if(dt<200)ema+=(dt-ema)*.12;if(ema>21)hard=Math.min(bias0*3,hard*1.02);else if(ema<17.8)hard=Math.max(bias0,hard*.997);bias+=(hard-bias)*.08;if(ema>21&&hard>bias0*1.8&&cur>1&&now-resAt>700){cur=Math.max(1,cur*.8);R.setPixelRatio(cur);resAt=now}follow(now)}
-  else{if(bias>bias0){bias+=(bias0-bias)*.06;if(bias<bias0*1.01)bias=bias0;if(bias===bias0||now-lodAt>100)lod()}if(ready&&(pilot.busy||forest.pending)&&now-lodAt>150)lod();if(cur!==pr&&idle>300){cur=pr;R.setPixelRatio(cur);kick()}}
+  if(mv){if(dt<200)ema+=(dt-ema)*.12;if(ema>21&&staged&&cur>soft()){cur=soft();crisp();resAt=now;ema=19}else if(ema>21)hard=Math.min(bias0*3,hard*1.02);else if(ema<17.8)hard=Math.max(bias0,hard*.997);bias+=(hard-bias)*.08;if(ema>21&&hard>bias0*1.8&&cur>1&&now-resAt>700){cur=Math.max(1,staged?1:cur*.8);crisp();resAt=now}follow(now)}
+  else{if(bias>bias0){bias+=(bias0-bias)*.06;if(bias<bias0*1.01)bias=bias0;if(bias===bias0||now-lodAt>100)lod()}if(ready&&(pilot.busy||forest.pending)&&now-lodAt>150)lod();if(cur!==pr&&idle>300){cur=pr;crisp();kick()}}
   if(bias!==b0)kick();
   // тени обновляются, когда предмет перешёл половину показа: не каждый кадр растворения
   {const a=city.anim(),p=parts.step(Math.min(.05,dt/1000)),s=modes.step(Math.min(.05,dt/1000));if(a||p||s)kick();if(p>1)lod();fading||=a>1||p>1;if(fading&&now-fadeAt>160)renew()}
   if(city.frame(mv?2:10))kick();if(pilot.frame(mv,!ready))kick();if((dirty>0||forest.alive)&&(forest.frame()||forest.alive))kick();
   // машины и люди: стоящая камера — рисуются только они, иначе вся карта вместе с ними. Для снимка движение замирает
   const go=ready&&!(shotEnv?.shot.k>0)&&now-lifeAt>(mobile?30:13)&&life.tick(ctl.target,mv);if(go)lifeAt=now;if(go&&layer('metro').visible)kick();if(streams&&now-drawn>31)kick();
-  if(dirty>0){dirty--;if(aoDirty&&aoBox){aoDirty=false;city.shade(R,scene,...aoBox)}city.follow(cam,bias);r3.update(mpp(),cam,flat);air.update({on:theme==='map',flat,lens,el:view.el,dist:dist()});draw();metro.render(R,cam);inkMv=ready&&ov.draw()}else{if(inkMv)inkMv=ov.draw();if(go)drawLife();else if(shotOn()&&shot.n<shotEnv.shot.n)develop()}});
+  if(cull.poll())kick();if(dirty>0){dirty--;if(aoDirty&&aoBox){aoDirty=false;city.shade(R,scene,...aoBox)}city.follow(cam,bias);r3.update(mpp(),cam,flat);air.update({on:theme==='map',flat,lens,el:view.el,dist:dist()});draw();metro.render(R,cam);inkMv=ready&&ov.draw()}else{if(inkMv)inkMv=ov.draw();if(go)drawLife();else if(shotOn()&&shot.n<shotEnv.shot.n)develop()}});
 let ready=false;lod();const paint=()=>new Promise(r=>{requestAnimationFrame(()=>requestAnimationFrame(r));setTimeout(r,150)});await paint();document.body.classList.add('lit');const {rest}=await city.build(k=>{refresh();$('load').firstChild.textContent='Строю город';$('load').style.setProperty('--p',Math.round(k*100)+'%')});marks3=await openDetail({store,city});{const tower=marks3.list.find(l=>l.id==='kok-tobe');city.led.ready=()=>!!tower?.mesh?.visible}
 // карта открывается сразу подробной: экран загрузки ждёт всё, что попадёт в кадр
 {const t0=performance.now(),left=()=>city.pending+marks3.pending+pilot.pending+forest.pending;let all=1,n=0;const rig=pilot.samples();for(const m of forest.samples())rig.add(m);city.world.add(rig);city.rehearse(true);rig.traverse(m=>{m.frustumCulled=false;m.castShadow=true});
@@ -341,7 +347,7 @@ let back=null;const film=makeRig({life,scene,R,cam,sun,shot,stage,modes,store,ci
   // начать и закончить. px — точек кадра на точку страницы, detail — во сколько раз раньше появляются подробности
   enter(px,detail,browser){shooting=true;goal=look=null;clearTimeout(shT);back={bare,browser,t:ctl.target.clone(),zm,lens,view:{...view}};if(!browser)setBare(true);if(flat)setFlat(false);cam.clearViewOffset();seen='';bias=innerHeight/filmHeight()/detail;R.setPixelRatio(px)
     if(browser){const [w,h]=browser;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}},
-  leave(){shot.drop();bias=bias0;R.setPixelRatio(cur);cam.up.set(0,1,0);shooting=false;if(back.browser)size();inset();applySun();const o=back;ctl.target.copy(o.t);zm=o.zm;lens=o.lens;setView(o.view.az,o.view.el);setBare(o.bare);fitShadow();refresh()},
+  leave(){shot.drop();bias=bias0;crisp();cam.up.set(0,1,0);shooting=false;if(back.browser)size();inset();applySun();const o=back;ctl.target.copy(o.t);zm=o.zm;lens=o.lens;setView(o.view.az,o.view.el);setBare(o.bare);fitShadow();refresh()},
   // свободная камера: стоит в точке p, смотрит в q (метры карты), fov — вертикальный угол, roll — крен. aim=false — только сдвиг внутри кадра
   camera(p,q,fov,roll,aim=true){
     cam.position.set(p[0],p[2],-p[1]);V.set(q[0],q[2],-q[1]);if(aim){ctl.target.copy(V);lens=fov;zm=S/(cam.position.distanceTo(V)*Math.tan(fov*Math.PI/360));view=readView()}
@@ -376,7 +382,7 @@ const studio=makeStudio({canvas:R.domElement,film,modes,city,LAYERS,life,hidden:
   lens(f){if(Math.abs(f-lens)<.01)return;zm*=Math.tan(lens*Math.PI/360)/Math.tan(f*Math.PI/360);lens=f;setView(view.az,view.el)},
   day:{get date(){return $('date').value},get time(){return+$('time').value},show(d,t){$('date').value=d;$('time').value=Math.round(t);$('clock').value=hm(Math.min(1439,t))},set(d,t){$('date').value=d;$('time').value=t;applySun()}}
 });
-window.city={film,life,studio,modes,mode:(id,on=true,v)=>{if(v)modes.tune(id,v);return modes.set(id,on)},metro,showStation:n=>{const t=metro.stations.find(t=>t.name===n);if(t)showStation(t);return t||null},showPlace,showZone:showPlace,districts,detailStats:()=>({...pilot.stats(),...forest.stats()}),detail:marks3,setBare,store,layers:LAYERS,setLayer,setTheme,colorBy,find,select,fly,setFlat,router,route:(a,b,m='car')=>{mode=m;all('[data-mode]',q=>q.setAttribute('aria-pressed',q.dataset.mode===m));pts[0]=a;pts[1]=b;inp.forEach((e,i)=>e.value=pts[i]?.label||'');go();return cr},shoot:takeShot,setHeight:(id,h)=>{const i=store.index.get(id)??id,r=city.setHeight(i,h);pilot.refresh(i);refresh();return r},landmarks:marks3,open,toPeaks,stats:()=>({кадр_мс:+ema.toFixed(1),запас:+(bias/bias0).toFixed(2),чёткость:+cur.toFixed(2),вызовов:R.info.render.calls,треугольников:R.info.render.triangles,в_памяти:R.info.memory.geometries,в_очереди:city.pending}),_:{r3,draw,drawLife,shot,get bias(){return bias},onMap,ROADS,get view(){return view},get zm(){return zm},get lens(){return lens},mpp,R,scene,cam,ctl,sun,city,pilot,ov,onPos,hit,THREE,get cr(){return cr},setView,fitShadow}};
+window.city={cull,film,life,studio,modes,mode:(id,on=true,v)=>{if(v)modes.tune(id,v);return modes.set(id,on)},metro,showStation:n=>{const t=metro.stations.find(t=>t.name===n);if(t)showStation(t);return t||null},showPlace,showZone:showPlace,districts,detailStats:()=>({...pilot.stats(),...forest.stats()}),detail:marks3,setBare,store,layers:LAYERS,setLayer,setTheme,colorBy,find,select,fly,setFlat,router,route:(a,b,m='car')=>{mode=m;all('[data-mode]',q=>q.setAttribute('aria-pressed',q.dataset.mode===m));pts[0]=a;pts[1]=b;inp.forEach((e,i)=>e.value=pts[i]?.label||'');go();return cr},shoot:takeShot,setHeight:(id,h)=>{const i=store.index.get(id)??id,r=city.setHeight(i,h);pilot.refresh(i);refresh();return r},landmarks:marks3,open,toPeaks,stats:()=>({кадр_мс:+ema.toFixed(1),запас:+(bias/bias0).toFixed(2),чёткость:+cur.toFixed(2),вызовов:R.info.render.calls,треугольников:R.info.render.triangles,в_памяти:R.info.memory.geometries,в_очереди:city.pending}),_:{r3,draw,drawLife,shot,get bias(){return bias},onMap,ROADS,get view(){return view},get zm(){return zm},get lens(){return lens},mpp,R,scene,cam,ctl,sun,city,pilot,ov,onPos,hit,THREE,get cr(){return cr},setView,fitShadow}};
 
 // ссылка #<место> открывает его ракурс
 {const v=place(decodeURIComponent(location.hash.slice(1)));if(v)showPlace(v.id)}

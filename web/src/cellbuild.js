@@ -3,6 +3,7 @@
 import {Mesher,Boxes,METAL,WOOD,PLAY} from './mesher.js'
 import {underpasses,flare,PARK} from './underpasses.js'
 import {Cloth} from './wear.js'
+import {Hull} from './hull.js'
 import {viaducts} from './viaducts.js'
 import {cuttings,halves,sections} from './cuttings.js'
 import {furnish} from './furniture.js'
@@ -120,7 +121,13 @@ export function build(land,{k,i,j,x,y,homes:list,W}){
     records.push({f:alone?f+.5:f,id,p,holes,height,levels,kind,series:height>10&&height<21?site.series?.[id]:null,z:land.gz(p.reduce((v,a)=>v+a[0],0)/p.length,p.reduce((v,a)=>v+a[1],0)/p.length)})
   }
   frontage(records,site.gables,walls,trim,segments)
-  return{o,earth,lamps:new Float32Array(lamps),near:near.take(),far:far.take(),wear:cloth.take(),walls:walls.take(),trim:trim.take(),boxes:K.take(),props:E.take(),swap,panes,wet:carve(cell,site,W)}
+  const made={near:near.take(),far:far.take(),wear:cloth.take(),walls:walls.take(),trim:trim.take(),boxes:K.take(),props:E.take()}
+  // coarse shape of the whole cell for the visibility check (cull.js)
+  const hull=new Hull(44).tris(earth.pos,3,earth.idx);if(made.wear)hull.tris(made.wear.pos,3,made.wear.idx,o)
+  for(const k of ['near','far'])if(made[k])hull.quads(made[k].pos,4,made[k].n,o,made[k].u)
+  for(const k of ['walls','trim'])if(made[k])hull.quads(made[k].quad,3,made[k].n,o,made[k].u)
+  for(const k of ['boxes','props'])if(made[k])hull.cubes(made[k].m,made[k].n)
+  return{o,earth,lamps:new Float32Array(lamps),...made,hull:hull.take(),swap,panes,wet:carve(cell,site,W)}
 }
 // полотно эстакад добавляется к земле: красится так же и рисуется тем же вызовом
 function join(g,d){

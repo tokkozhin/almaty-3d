@@ -80,9 +80,12 @@ The measure of everything is metres per pixel (m/px). It decides what to draw:
 - Houses, trees and roads fade in and out in the shader without jumps. Thresholds are `FADE` and `PX` in `tile.js`.
 - Details and shadows update during movement (`follow` in `main.js`).
 - All geometry is computed in background threads; finished meshes reach the map in portions, up to 3 ms per frame (`frame` in `city.js`).
-- If frames fall behind, small things dissolve earlier first, and only then sharpness drops. At rest quality returns.
+- If frames fall behind while the camera moves, quality is given up in steps and returns at rest. With modes on ("Photorealism"), sharpness drops by a quarter first, then small things dissolve earlier, then sharpness drops to one pixel per CSS pixel. Only the texture the city is drawn into shrinks (`stage.scale`): resizing the canvas is a jolt. Without modes the canvas itself has to be resized, so small things go first.
+- Groups that never move are marked with `still()` (`web/src/still.js`): their matrices are computed once, not on every frame. Do not move such a group; anything moving goes in as a child with its own `matrixAutoUpdate`.
 
 A new kind of detail (windows, fences, lamps) is one entry in the `DETAIL` table in `city.js`: `at` (needed up to what m/px), `job` (what to compute in the background), `make` (the mesh), `vis` (when to show). Make identical objects instances, like the private-house boxes (`boxes` in `city.js`).
+
+**What stands behind houses is not drawn** (`web/src/cull.js`). The worker gives every mesh of the ordinary map, every cell and every model a coarse shape: a grid of columns (`web/src/hull.js`). After the city is drawn, the GPU counts visible pixels of these columns against its depth; two empty answers in a row and the mesh is skipped. Answers come a few frames late, so any doubt means "draw it": columns are widened by the way the camera can travel meanwhile, an answer is void after a longer way, and a mesh that crossed the frame edge is drawn again after every turn. In fast movement (`FAST`) nothing is hidden: there the wide columns cost more than they save, so the gain is for a standing or slowly moving camera near the ground. A hidden mesh still casts a shadow. Stills, films and 2D are drawn whole. Water behind houses does not keep the map redrawing. A new kind of mesh: `city.cull?.add([mesh], hull)`; a hull smaller than its geometry makes things vanish. `city.cull.on` turns the check off for one frame only, `city.cull.stats()` shows how much is hidden. Trees and the terrain are not checked.
 
 Check the load with `city.stats()` in the console: frame time, draw calls, triangles, queue. Aim for up to 3 million triangles and 500 calls per frame.
 
@@ -120,6 +123,7 @@ city.find('Розыбакиева 247'); city.route({x,y,label}, {x,y,label}, 'f
 | Object store | `web/src/store.js` |
 | Tiles, themes, what to show | `web/src/city.js` |
 | Smooth appearance | `web/src/fade.js` |
+| Skipping what is behind houses | `web/src/cull.js`, shapes `web/src/hull.js`, check `node --test web/hull.test.mjs` |
 | Ground | `web/src/land.js`, data from `terrain.py` |
 | Tile cutting | `web/src/tile.js` (background: `worker.js`), check `node web/tile.bench.mjs` |
 | Routes | `web/src/router.js`, check `node web/router.test.mjs` |

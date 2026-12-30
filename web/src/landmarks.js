@@ -1,8 +1,8 @@
 // Слой детализации. Живёт отдельно от обычной карты: список объектов в detail/index.json, геометрия каждого — в своём файле.
 // Чтобы добавить новое здание или целый квартал, достаточно положить файл и дописать строку в список.
-import * as THREE from 'three';import {WAIT} from './fade.js';import {districts,file} from './cells.js';
+import {still} from './still.js';import * as THREE from 'three';import {WAIT} from './fade.js';import {districts,file} from './cells.js';
 export async function openDetail({store,city}){
-  const E=window.__SCENE,g=new THREE.Group(),items=new Map();city.world.add(g);
+  const E=window.__SCENE,g=new THREE.Group(),items=new Map();city.world.add(still(g));
   // общегородские модели лежат в detail/, модели районов — в models/<район>/; area — район модели
   const index=E?E.detail.index:await fetch('detail/index.json').then(r=>r.json()),sets=await Promise.all(districts.map(async d=>(E?E.models[d.id]:await fetch(`models/${d.id}/index.json`).then(r=>r.json())).items.map(l=>({...l,area:d.id}))));
   const list=[...index.items,...sets.flat()].map(l=>({...l,f:store.index.get(l.id),z:city.gz(l.x||20,l.y),on:true,state:'idle'}));let spare=store.n;for(const l of list){items.set(l.id,l);if(l.f==null)city.looks.extra(l.row=spare++,l.id)}   // row — строка вида у модели без своего дома
@@ -15,7 +15,7 @@ export async function openDetail({store,city}){
   let later=0;const F=city.fader;
   function sync(){const s=new Set();let wait=false,ch=false;for(const l of list){const show=S.visible&&l.on&&l.near&&!!l.mesh;if(l.mesh){ch||=l.mesh.userData.f.on!==show;F.aim(l.mesh,show,show?0:WAIT*.5)}const full=show&&F.shown(l.mesh)>=.7;if(show&&!full)wait=true;if(full)for(const k of covers(l))s.add(k)}for(const f of city.swap||[])s.add(f);ch=store.setReplaced(s)||ch;if(wait&&!later)later=setTimeout(()=>{later=0;sync()},120);if(ch)subs.forEach(f=>f())}
   // распаковка модели идёт в фоновом потоке, на карту она попадает готовой
-  function load(l){return l.p??=(async()=>{l.state='load';const {model:o}=await city.job({M:{buf:await body(l),x:l.x,y:l.y,z:l.z,f:l.f??l.row}});const m=l.mesh=new THREE.Mesh(city.geo(o.pos,3,o.nor,o.idx,{fid:[o.fid,1],hgt:[o.hgt,1]},o.bs));city.dress(m,'house',...city.detail);m.customDepthMaterial=city.depth;m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;m.visible=false;F.add(m);m.layers.enable(1);g.add(m);l.bytes=[o.pos,o.nor,o.idx,o.fid,o.hgt].reduce((s,a)=>s+a.byteLength,0);l.state='ready'})().catch(e=>{l.p=null;l.state='idle';l.wait=performance.now()+5000;console.warn('модель не загрузилась',l.id,e)})}
+  function load(l){return l.p??=(async()=>{l.state='load';const {model:o}=await city.job({M:{buf:await body(l),x:l.x,y:l.y,z:l.z,f:l.f??l.row}});const m=l.mesh=new THREE.Mesh(city.geo(o.pos,3,o.nor,o.idx,{fid:[o.fid,1],hgt:[o.hgt,1]},o.bs));city.dress(m,'house',...city.detail);m.customDepthMaterial=city.depth;m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;m.visible=false;F.add(m);m.layers.enable(1);g.add(m);city.cull?.add([m],o.hull);l.bytes=[o.pos,o.nor,o.idx,o.fid,o.hgt].reduce((s,a)=>s+a.byteLength,0);l.state='ready'})().catch(e=>{l.p=null;l.state='idle';l.wait=performance.now()+5000;console.warn('модель не загрузилась',l.id,e)})}
   const free=l=>{city.undress(l.mesh);g.remove(l.mesh);l.mesh.geometry.dispose();l.mesh=l.p=null;l.state='idle'};
   // какие модели нужны сейчас: в кадре и не мельче SHOW пикселей; лишние выгружаются, самые давние первыми
   const fr=new THREE.Frustum(),M4=new THREE.Matrix4(),sp=new THREE.Sphere();

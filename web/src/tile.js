@@ -1,5 +1,5 @@
 // Чистая геометрия участка, без Three.js: работает в фоновом потоке.
-import earcut from 'earcut';import {flowAt} from './flow.js';
+import earcut from 'earcut';import {Hull} from './hull.js';import {flowAt} from './flow.js';
 // Детализация: у каждого куска геометрии есть «порог» — сколько метров может приходиться на пиксель, пока он ещё виден.
 // Куски лежат от стойких к мелким, поэтому лишнее отсекается одним числом, без перестройки (city.js: range).
 export const FADE={6:[7,13],10:[4,8],2:[5,9],4:[5,9],3:[2,4.5]};          // слои земли: начало и конец растворения, м/пиксель
@@ -59,4 +59,6 @@ export function buildBoxes(land,{x:ox,y:oy,rn,ax,ay,n,f0,h,q}){const s={r:0,c:0,
 const made=(buf,k,nv,f)=>{const o=new Float32Array(nv).fill(f+.25);if(k<0){const m=new Uint8Array(buf,12+nv*9,nv);for(let i=0;i<nv;i++)o[i]+=m[i]/32}return o};
 function buildModel(land,{buf,x,y,z,f}){const d=new DataView(buf),k0=d.getFloat32(0,true),k=Math.abs(k0),nv=d.getUint32(4,true),ni=d.getUint32(8,true),p=new Int16Array(buf,12,nv*3),m=new Int8Array(buf,12+nv*6,nv*3),q=new Int32Array(buf,Math.ceil((12+nv*(k0<0?10:9))/4)*4,ni),pos=new Float32Array(nv*3),nor=new Int8Array(nv*4),hgt=new Float32Array(nv),idx=nv<65536?new Uint16Array(ni):new Uint32Array(ni),o=[x,y,z];
   for(let i=0;i<nv;i++){for(let c=0;c<3;c++){pos[i*3+c]=p[c*nv+i]/k+o[c];nor[i*4+c]=m[c*nv+i]}hgt[i]=Math.max(0,pos[i*3+2]-land.gz(pos[i*3],pos[i*3+1])-.3)}let s=0;for(let i=0;i<ni;i++){s+=q[i];idx[i]=s}return{pos,nor,hgt,idx,fid:made(buf,k0,nv,f),bs:sphere(pos,3)}}
-export function run(land,job){const o={};if(job.C)o.boxes=buildBoxes(land,job.C);if(job.L)o.ground=buildLayers(land,job.L);if(job.B)o.houses=buildHouses(land,job.B);if(job.M)o.model=buildModel(land,job.M);return o}
+// hull — coarse shape for the visibility check (cull.js)
+const COLUMN=104,shape=(g,st,step,o,u)=>{if(g?.idx.length)g.hull=new Hull(step).tris(g.pos,st,g.idx,o,u).take();return g};
+export function run(land,job){const o={};if(job.C){o.boxes=buildBoxes(land,job.C);if(o.boxes)o.boxes.hull=new Hull(COLUMN).cubes(o.boxes.m,o.boxes.n,true).take()}if(job.L)o.ground=shape(buildLayers(land,job.L),3,COLUMN);if(job.B){const h=o.houses=buildHouses(land,job.B);if(h)shape(h,4,COLUMN,[job.B.x,job.B.y,h.oz],U)}if(job.M)o.model=shape(buildModel(land,job.M),3,32);return o}
